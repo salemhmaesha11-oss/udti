@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الدعم التقني - نظام العلامات</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --success-color: #4cc9f0;
+            --warning-color: #f72585;
+            --danger-color: #e63946;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --gray-color: #6c757d;
+            --border-color: #dee2e6;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: var(--primary-color);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+
+        .back-btn {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-50%) translateX(-5px);
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            font-weight: 500;
+        }
+
+        .tab.active {
+            background: white;
+            border-bottom: 3px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .tab:hover:not(.active) {
+            background: rgba(67, 97, 238, 0.1);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #3aa8d0;
+            transform: translateY(-2px);
+        }
+
+        .btn-warning {
+            background: var(--warning-color);
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #e1156d;
+            transform: translateY(-2px);
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        .student-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-right: 4px solid var(--primary-color);
+        }
+
+        .student-info h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: var(--gray-color);
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .ticket-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .ticket-item {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+
+        .ticket-item:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .ticket-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .ticket-title {
+            font-weight: 600;
+            color: var(--dark-color);
+            font-size: 18px;
+        }
+
+        .ticket-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 14px;
+            color: var(--gray-color);
+        }
+
+        .ticket-status {
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-in-progress {
+            background: #cce7ff;
+            color: #004085;
+        }
+
+        .status-resolved {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .ticket-description {
+            color: var(--gray-color);
+            line-height: 1.6;
+        }
+
+        .no-tickets {
+            text-align: center;
+            padding: 40px;
+            color: var(--gray-color);
+        }
+
+        .no-tickets i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        .student-exists-alert {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 10px;
+            }
+            
+            .header {
+                padding: 20px 15px;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .content {
+                padding: 20px 15px;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .ticket-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .back-btn {
+                position: relative;
+                left: 0;
+                top: 0;
+                transform: none;
+                margin-bottom: 15px;
+                align-self: flex-start;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="<?= getUrl() ?>" class="back-btn">
+                <i class="fas fa-arrow-right"></i> العودة
+            </a>
+            <h1><i class="fas fa-headset"></i> الدعم التقني</h1>
+            <p>مركز المساعدة والدعم الفني للطلاب</p>
+        </div>
+        
+        <div class="content">
+            <div class="tabs">
+                <div class="tab active" onclick="switchTab('report')">تسجيل مشكلة</div>
+                <div class="tab" onclick="switchTab('account')">طلب إنشاء حساب</div>
+                <div class="tab" onclick="switchTab('tickets')">متابعة الطلبات</div>
+            </div>
+            
+            <!-- تبويب تسجيل مشكلة -->
+            <div id="report-tab" class="tab-content active">
+                <div class="form-group">
+                    <label for="studentId"><i class="fas fa-id-card"></i> الرقم الجامعي</label>
+                    <input type="text" id="studentId" class="form-control" placeholder="أدخل الرقم الجامعي">
+                    <button onclick="searchStudent()" class="btn btn-primary" style="margin-top: 10px; width: 100%;">
+                        <i class="fas fa-search"></i> البحث عن الطالب
+                    </button>
+                </div>
+                
+                <div id="studentInfo" class="student-info" style="display: none;">
+                    <h3><i class="fas fa-user-graduate"></i> معلومات الطالب</h3>
+                    <div class="info-grid" id="studentDetails">
+                        <!-- سيتم ملؤها بالبيانات -->
+                    </div>
+                </div>
+                
+                <form id="problemForm">
+                    <div class="form-group">
+                        <label for="problemType"><i class="fas fa-tag"></i> نوع المشكلة</label>
+                        <select id="problemType" class="form-control" required>
+                            <option value="">اختر نوع المشكلة</option>
+                            <option value="تسجيل الدخول">مشكلة في تسجيل الدخول</option>
+                            <option value="عرض العلامات">مشكلة في عرض العلامات</option>
+                            <option value="بيانات الطالب">خطأ في بيانات الطالب</option>
+                            <option value="الحضور والغياب">مشكلة في نظام الحضور</option>
+                            <option value="الفئة الدراسية">مشكلة في تغيير الفئة</option>
+                            <option value="أخرى">مشكلة أخرى</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="problemDescription"><i class="fas fa-file-alt"></i> وصف المشكلة</label>
+                        <textarea id="problemDescription" class="form-control" placeholder="صف المشكلة بالتفصيل..." required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="priority"><i class="fas fa-exclamation-circle"></i> أولوية المشكلة</label>
+                        <select id="priority" class="form-control" required>
+                            <option value="منخفضة">منخفضة (غير عاجلة)</option>
+                            <option value="متوسطة" selected>متوسطة</option>
+                            <option value="عالية">عالية (عاجلة)</option>
+                            <option value="حرجة">حرجة (توقف كامل)</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success btn-block">
+                        <i class="fas fa-paper-plane"></i> إرسال البلاغ
+                    </button>
+                </form>
+            </div>
+            
+            <!-- تبويب طلب إنشاء حساب -->
+            <div id="account-tab" class="tab-content">
+                <div class="alert alert-warning">
+                    <i class="fas fa-info-circle"></i>
+                    استخدم هذا النموذج لطلب إنشاء حساب جديد في النظام للطلاب الجدد
+                </div>
+                
+                <div class="form-group">
+                    <label for="checkStudentId"><i class="fas fa-id-card"></i> التحقق من الرقم الجامعي</label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" id="checkStudentId" class="form-control" placeholder="أدخل الرقم الجامعي للتحقق">
+                        <button onclick="checkStudentExists()" class="btn btn-warning">
+                            <i class="fas fa-search"></i> التحقق
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="studentExistsAlert" class="student-exists-alert" style="display: none;">
+                    <h4><i class="fas fa-exclamation-triangle"></i> تنبيه</h4>
+                    <p id="alertMessage"></p>
+                </div>
+                
+                <form id="accountRequestForm" style="display: none;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="newStudentId"><i class="fas fa-id-card"></i> الرقم الجامعي</label>
+                            <input type="text" id="newStudentId" class="form-control" readonly>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="studentStatus"><i class="fas fa-user-check"></i> حالة الطالب</label>
+                            <select id="studentStatus" class="form-control" required>
+                                <option value="">اختر حالة الطالب</option>
+                                <option value="منتظم">منتظم</option>
+                                <option value="محول">محول</option>
+                                <option value="مستجد">مستجد</option>
+                                <option value="منقول">منقول</option>
+                                <option value="منتسب">منتسب</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="registrationType"><i class="fas fa-user-tag"></i> نوع التسجيل</label>
+                            <select id="registrationType" class="form-control" required>
+                                <option value="">اختر نوع التسجيل</option>
+                                <option value="عادي">عادي</option>
+                                <option value="موازي">موازي</option>
+                                <option value="منتسب">منتسب</option>
+                                <option value="محول">محول</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="studentClass"><i class="fas fa-users"></i> الفئة الدراسية</label>
+                            <select id="studentClass" class="form-control" required>
+                                <option value="">اختر الفئة</option>
+                                <option value="أ">أ</option>
+                                <option value="ب">ب</option>
+                                <option value="ج">ج</option>
+                                <option value="د">د</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="fullName"><i class="fas fa-user"></i> الاسم الكامل</label>
+                        <input type="text" id="fullName" class="form-control" placeholder="الاسم الثلاثي للطالب" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> البريد الإلكتروني</label>
+                        <input type="email" id="email" class="form-control" placeholder="example@email.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="department"><i class="fas fa-graduation-cap"></i> القسم/التخصص</label>
+                        <input type="text" id="department" class="form-control" placeholder="القسم الدراسي" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone"><i class="fas fa-phone"></i> رقم الهاتف</label>
+                        <input type="text" id="phone" class="form-control" placeholder="رقم الهاتف للتواصل">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="notes"><i class="fas fa-sticky-note"></i> ملاحظات إضافية</label>
+                        <textarea id="notes" class="form-control" placeholder="أي معلومات إضافية قد تساعد في إنشاء الحساب..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success btn-block">
+                        <i class="fas fa-user-plus"></i> تقديم طلب إنشاء حساب
+                    </button>
+                </form>
+            </div>
+            
+            <!-- تبويب متابعة الطلبات -->
+            <div id="tickets-tab" class="tab-content">
+                <div class="form-group">
+                    <label for="searchTicket"><i class="fas fa-search"></i> البحث عن طلباتي</label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" id="searchTicket" class="form-control" placeholder="أدخل الرقم الجامعي للبحث">
+                        <button onclick="searchTickets()" class="btn btn-primary">
+                            <i class="fas fa-search"></i> بحث
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="ticketsList" class="ticket-list">
+                    <div class="no-tickets">
+                        <i class="fas fa-ticket-alt"></i>
+                        <p>لا توجد طلبات لعرضها. قم بالبحث باستخدام الرقم الجامعي</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- رسائل التنبيه -->
+            <div id="alertContainer"></div>
+            
+            <!-- شاشة التحميل -->
+            <div id="loading" class="loading">
+                <div class="loading-spinner"></div>
+                <p>جاري المعالجة...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // تبديل التبويبات
+        function switchTab(tabName) {
+            // إخفاء جميع المحتويات
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // إزالة النشاط من جميع الألسنة
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // إظهار المحتوى المطلوب
+            document.getElementById(tabName + '-tab').classList.add('active');
+            
+            // تفعيل اللسان المطلوب
+            event.target.classList.add('active');
+            
+            // إعادة تعيين النماذج عند التبديل
+            if (tabName === 'account') {
+                resetAccountForm();
+            }
+        }
+        
+        // التحقق من وجود الطالب
+        function checkStudentExists() {
+            const studentId = document.getElementById('checkStudentId').value.trim();
+            
+            if (!studentId) {
+                showAlert('يرجى إدخال الرقم الجامعي', 'danger');
+                return;
+            }
+            
+            showLoading();
+            
+            google.script.run
+                .withSuccessHandler(handleStudentCheck)
+                .withFailureHandler(showError)
+                .checkStudentExists(studentId);
+        }
+        
+        // معالجة نتيجة التحقق من الطالب
+        function handleStudentCheck(result) {
+            hideLoading();
+            
+            const alertDiv = document.getElementById('studentExistsAlert');
+            const alertMessage = document.getElementById('alertMessage');
+            const accountForm = document.getElementById('accountRequestForm');
+            
+            if (result.exists) {
+                // الطالب موجود
+                alertDiv.style.display = 'block';
+                alertDiv.className = 'student-exists-alert alert-danger';
+                alertMessage.innerHTML = `
+                    <strong>الرقم الجامعي ${result.studentId} مسجل مسبقاً في النظام!</strong><br>
+                    ${result.studentName ? `الطالب: ${result.studentName}<br>` : ''}
+                    ${result.department ? `القسم: ${result.department}` : ''}
+                    <br><br>
+                    إذا كنت تواجه مشكلة في الوصول إلى حسابك، يرجى استخدام تبويب "تسجيل مشكلة".
+                `;
+                accountForm.style.display = 'none';
+            } else {
+                // الطالب غير موجود - يمكن إنشاء حساب جديد
+                alertDiv.style.display = 'block';
+                alertDiv.className = 'student-exists-alert alert-success';
+                alertMessage.innerHTML = `
+                    <strong>الرقم الجامعي ${result.studentId} متاح لإنشاء حساب جديد.</strong><br>
+                    يمكنك متابعة تعبئة نموذج طلب إنشاء الحساب.
+                `;
+                
+                // تفعيل النموذج وتعيين الرقم الجامعي
+                document.getElementById('newStudentId').value = result.studentId;
+                accountForm.style.display = 'block';
+            }
+        }
+        
+        // إعادة تعيين نموذج طلب الحساب
+        function resetAccountForm() {
+            document.getElementById('checkStudentId').value = '';
+            document.getElementById('studentExistsAlert').style.display = 'none';
+            document.getElementById('accountRequestForm').style.display = 'none';
+            document.getElementById('accountRequestForm').reset();
+        }
+        
+        // البحث عن بيانات الطالب
+        function searchStudent() {
+            const studentId = document.getElementById('studentId').value.trim();
+            
+            if (!studentId) {
+                showAlert('يرجى إدخال الرقم الجامعي', 'danger');
+                return;
+            }
+            
+            showLoading();
+            
+            google.script.run
+                .withSuccessHandler(displayStudentInfo)
+                .withFailureHandler(showError)
+                .getStudentDataForSupport(studentId);
+        }
+        
+        // عرض معلومات الطالب
+        function displayStudentInfo(studentData) {
+            hideLoading();
+            
+            if (studentData.error) {
+                showAlert(studentData.message, 'danger');
+                document.getElementById('studentInfo').style.display = 'none';
+                return;
+            }
+            
+            const studentDetails = document.getElementById('studentDetails');
+            studentDetails.innerHTML = `
+                <div class="info-item">
+                    <span class="info-label">الاسم الكامل</span>
+                    <span class="info-value">${studentData.fullName || 'غير متوفر'}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">القسم/التخصص</span>
+                    <span class="info-value">${studentData.department || 'غير متوفر'}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">البريد الإلكتروني</span>
+                    <span class="info-value">${studentData.email || 'غير متوفر'}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">رقم الهاتف</span>
+                    <span class="info-value">${studentData.phone || 'غير متوفر'}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">الفئة الدراسية</span>
+                    <span class="info-value">${studentData.studentClass || 'غير متوفر'}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">نوع التسجيل</span>
+                    <span class="info-value">${studentData.registrationType || 'غير متوفر'}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">حالة الطالب</span>
+                    <span class="info-value">${studentData.studentStatus || 'غير متوفر'}</span>
+                </div>
+            `;
+            
+            document.getElementById('studentInfo').style.display = 'block';
+        }
+        
+        // إرسال بلاغ مشكلة
+        document.getElementById('problemForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const studentId = document.getElementById('studentId').value.trim();
+            const problemType = document.getElementById('problemType').value;
+            const problemDescription = document.getElementById('problemDescription').value.trim();
+            const priority = document.getElementById('priority').value;
+            
+            if (!studentId) {
+                showAlert('يرجى البحث عن الطالب أولاً باستخدام الرقم الجامعي', 'danger');
+                return;
+            }
+            
+            if (!problemType || !problemDescription) {
+                showAlert('يرجى ملء جميع الحقول المطلوبة', 'danger');
+                return;
+            }
+            
+            showLoading();
+            
+            const requestData = {
+                studentId: studentId,
+                problemType: problemType,
+                problemDescription: problemDescription,
+                priority: priority
+            };
+            
+            google.script.run
+                .withSuccessHandler(function(result) {
+                    hideLoading();
+                    if (result.success) {
+                        showAlert('تم إرسال البلاغ بنجاح وسيتم معالجته في أقرب وقت', 'success');
+                        document.getElementById('problemForm').reset();
+                        document.getElementById('studentInfo').style.display = 'none';
+                    } else {
+                        showAlert('حدث خطأ أثناء إرسال البلاغ: ' + result.message, 'danger');
+                    }
+                })
+                .withFailureHandler(function(error) {
+                    hideLoading();
+                    showAlert('حدث خطأ: ' + error.message, 'danger');
+                })
+                .submitTechnicalSupportRequest(requestData);
+        });
+        
+        // إرسال طلب إنشاء حساب
+        document.getElementById('accountRequestForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                studentId: document.getElementById('newStudentId').value.trim(),
+                fullName: document.getElementById('fullName').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                department: document.getElementById('department').value.trim(),
+                phone: document.getElementById('phone').value.trim(),
+                studentStatus: document.getElementById('studentStatus').value,
+                registrationType: document.getElementById('registrationType').value,
+                studentClass: document.getElementById('studentClass').value,
+                notes: document.getElementById('notes').value.trim()
+            };
+            
+            // التحقق من البيانات
+            const requiredFields = ['studentId', 'fullName', 'email', 'department', 'studentStatus', 'registrationType', 'studentClass'];
+            const missingFields = requiredFields.filter(field => !formData[field]);
+            
+            if (missingFields.length > 0) {
+                showAlert('يرجى ملء جميع الحقول المطلوبة', 'danger');
+                return;
+            }
+            
+            if (!isValidEmail(formData.email)) {
+                showAlert('يرجى إدخال بريد إلكتروني صحيح', 'danger');
+                return;
+            }
+            
+            showLoading();
+            
+            google.script.run
+                .withSuccessHandler(function(result) {
+                    hideLoading();
+                    if (result.success) {
+                        showAlert('تم تقديم طلب إنشاء الحساب بنجاح وسيتم معالجته خلال 24 ساعة', 'success');
+                        resetAccountForm();
+                    } else {
+                        showAlert('حدث خطأ أثناء تقديم الطلب: ' + result.message, 'danger');
+                    }
+                })
+                .withFailureHandler(function(error) {
+                    hideLoading();
+                    showAlert('حدث خطأ: ' + error.message, 'danger');
+                })
+                .submitAccountCreationRequest(formData);
+        });
+        
+        // البحث عن طلبات الطالب
+        function searchTickets() {
+            const studentId = document.getElementById('searchTicket').value.trim();
+            
+            if (!studentId) {
+                showAlert('يرجى إدخال الرقم الجامعي', 'danger');
+                return;
+            }
+            
+            showLoading();
+            
+            google.script.run
+                .withSuccessHandler(displayTickets)
+                .withFailureHandler(showError)
+                .getStudentTickets(studentId);
+        }
+        
+        // عرض طلبات الطالب
+        function displayTickets(tickets) {
+            hideLoading();
+            
+            const ticketsList = document.getElementById('ticketsList');
+            
+            if (!tickets || tickets.length === 0) {
+                ticketsList.innerHTML = `
+                    <div class="no-tickets">
+                        <i class="fas fa-ticket-alt"></i>
+                        <p>لا توجد طلبات مسجلة لهذا الرقم الجامعي</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '';
+            tickets.forEach(ticket => {
+                let statusClass = 'status-pending';
+                if (ticket.status === 'قيد المعالجة') statusClass = 'status-in-progress';
+                if (ticket.status === 'تم الحل') statusClass = 'status-resolved';
+                
+                html += `
+                    <div class="ticket-item">
+                        <div class="ticket-header">
+                            <div class="ticket-title">${ticket.type} - ${ticket.problemType || 'طلب إنشاء حساب'}</div>
+                            <div class="ticket-meta">
+                                <span class="ticket-status ${statusClass}">${ticket.status}</span>
+                                <span><i class="fas fa-calendar"></i> ${ticket.date}</span>
+                            </div>
+                        </div>
+                        <div class="ticket-description">
+                            ${ticket.description || ticket.notes}
+                        </div>
+                        ${ticket.response ? `
+                        <div style="margin-top: 10px; padding: 10px; background: #f8f9fa; border-radius: 5px;">
+                            <strong><i class="fas fa-reply"></i> رد الدعم:</strong> ${ticket.response}
+                        </div>
+                        ` : ''}
+                    </div>
+                `;
+            });
+            
+            ticketsList.innerHTML = html;
+        }
+        
+        // التحقق من صحة البريد الإلكتروني
+        function isValidEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+        
+        // عرض رسائل التنبيه
+        function showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+            const alertClass = type === 'success' ? 'alert-success' : 
+                             type === 'warning' ? 'alert-warning' : 
+                             type === 'info' ? 'alert-info' : 'alert-danger';
+            
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert ${alertClass}`;
+            alertDiv.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'warning' ? 'exclamation-triangle' : type === 'info' ? 'info-circle' : 'exclamation-circle'}"></i>
+                ${message}
+            `;
+            
+            alertContainer.appendChild(alertDiv);
+            
+            // إزالة التنبيه بعد 5 ثواني
+            setTimeout(() => {
+                alertDiv.remove();
+            }, 5000);
+        }
+        
+        // عرض شاشة التحميل
+        function showLoading() {
+            document.getElementById('loading').style.display = 'block';
+        }
+        
+        // إخفاء شاشة التحميل
+        function hideLoading() {
+            document.getElementById('loading').style.display = 'none';
+        }
+        
+        // معالجة الأخطاء
+        function showError(error) {
+            hideLoading();
+            showAlert('حدث خطأ: ' + error.message, 'danger');
+            console.error('Error:', error);
+        }
+    </script>
+</body>
+</html>

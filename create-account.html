@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب طالب جديد - بوابة الطالب</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* تأثير الوميض الذهبي */
+        @keyframes goldenGlow {
+            0%, 100% { 
+                box-shadow: 0 0 20px rgba(255, 215, 0, 0.3),
+                          0 0 40px rgba(255, 215, 0, 0.2),
+                          0 0 60px rgba(255, 215, 0, 0.1);
+            }
+            50% { 
+                box-shadow: 0 0 30px rgba(255, 215, 0, 0.6),
+                          0 0 60px rgba(255, 215, 0, 0.4),
+                          0 0 90px rgba(255, 215, 0, 0.2);
+            }
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 800px;
+            overflow: hidden;
+            animation: goldenGlow 3s ease-in-out infinite;
+            border: 2px solid gold;
+        }
+
+        .institute-header {
+            background: linear-gradient(135deg, #1a237e, #283593);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 3px solid gold;
+            position: relative;
+        }
+
+        .institute-logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid gold;
+            margin-bottom: 10px;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .institute-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .institute-subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .support-contact {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+            font-size: 14px;
+            border-bottom: 2px solid gold;
+        }
+
+        .support-contact a {
+            color: gold;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .support-contact a:hover {
+            text-decoration: underline;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .form-container {
+            padding: 20px;
+        }
+
+        .form-section {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 2px solid #f0f0f0;
+            border-radius: 10px;
+            background: #fafafa;
+            transition: all 0.3s ease;
+        }
+
+        .form-section:focus-within {
+            border-color: #4CAF50;
+            box-shadow: 0 0 10px rgba(76, 175, 80, 0.1);
+        }
+
+        .section-title {
+            color: #4CAF50;
+            font-size: 18px;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #4CAF50;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title i {
+            font-size: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #333;
+            font-size: 13px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #4CAF50;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        .required::after {
+            content: " *";
+            color: #e74c3c;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 140px;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #45a049, #4CAF50);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn-secondary {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #7f8c8d;
+            transform: translateY(-2px);
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .loading-spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #4CAF50;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .alert {
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-10px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .student-id-check {
+            display: flex;
+            gap: 8px;
+        }
+
+        .student-id-check input {
+            flex: 1;
+        }
+
+        .check-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 0 15px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            white-space: nowrap;
+            font-size: 13px;
+        }
+
+        .check-btn:hover {
+            background: #2980b9;
+        }
+
+        .check-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        .id-status {
+            margin-top: 5px;
+            font-size: 12px;
+            display: none;
+        }
+
+        .id-available {
+            color: #27ae60;
+        }
+
+        .id-taken {
+            color: #e74c3c;
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .quick-btn {
+            padding: 8px 15px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .quick-btn:hover {
+            background: #2980b9;
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .quick-actions {
+                flex-direction: column;
+            }
+            
+            .quick-btn {
+                width: 100%;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- رأس المعهد -->
+        <div class="institute-header">
+            <img src="https://drive.google.com/thumbnail?id=1WBYFxtmLUfuREUY1H5Uso5ltomjshWlq&sz=w1000" 
+                 alt="شعار المعهد التقاني لطب الأسنان" 
+                 class="institute-logo"
+                 onerror="this.style.display='none'">
+            <div class="institute-title">المعهد التقاني لطب الأسنان</div>
+            <div class="institute-subtitle">جامعة اللاذقية - قسم تعويضات الأسنان</div>
+        </div>
+
+        <!-- قسم الدعم التقني -->
+        <div class="support-contact">
+            <i class="fas fa-headset"></i> الدعم التقني: 
+            <a href="mailto:dtisped@gmail.com">dtisped@gmail.com</a> | 
+            <a href="tel:+963937754200">+963 937 754 200</a>
+        </div>
+
+        <div class="header">
+            <h1><i class="fas fa-user-plus"></i> إنشاء حساب طالب جديد</h1>
+            <p>بوابة الطالب الإلكتروني - نظام متابعة الطلاب</p>
+        </div>
+
+        <div class="form-container">
+            <!-- رسائل التنبيه -->
+            <div id="alertMessage" class="alert"></div>
+
+            <!-- أزرار سريعة -->
+            <div class="quick-actions">
+                <button type="button" class="quick-btn" onclick="fillSampleData()">
+                    <i class="fas fa-magic"></i> بيانات تجريبية
+                </button>
+                <button type="button" class="quick-btn" onclick="clearForm()">
+                    <i class="fas fa-broom"></i> مسح الكل
+                </button>
+                <button type="button" class="quick-btn" onclick="goToHomePage()">
+                    <i class="fas fa-home"></i> الرئيسية
+                </button>
+            </div>
+
+            <!-- نموذج إنشاء الحساب -->
+            <form id="createAccountForm">
+                <!-- القسم 1: المعلومات الأساسية -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-id-card"></i>
+                        المعلومات الأساسية
+                    </h2>
+                    
+                    <div class="form-group">
+                        <label class="required">الرقم الجامعي</label>
+                        <div class="student-id-check">
+                            <input type="text" id="studentId" name="studentId" required 
+                                   placeholder="أدخل الرقم الجامعي" maxlength="20"
+                                   onkeypress="handleEnterKey(event, 'password')">
+                            <button type="button" class="check-btn" onclick="checkStudentId()" id="checkBtn">
+                                <i class="fas fa-search"></i> التحقق
+                            </button>
+                        </div>
+                        <div id="idStatus" class="id-status"></div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="required">كلمة السر</label>
+                            <input type="password" id="password" name="password" required 
+                                   placeholder="أدخل كلمة السر" minlength="3"
+                                   onkeypress="handleEnterKey(event, 'confirmPassword')">
+                        </div>
+                        <div class="form-group">
+                            <label class="required">تأكيد كلمة السر</label>
+                            <input type="password" id="confirmPassword" name="confirmPassword" required 
+                                   placeholder="أعد إدخال كلمة السر"
+                                   onkeypress="handleEnterKey(event, 'firstName')">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- القسم 2: المعلومات الشخصية -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-user"></i>
+                        المعلومات الشخصية
+                    </h2>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="required">الاسم الأول</label>
+                            <input type="text" id="firstName" name="firstName" required 
+                                   placeholder="الاسم الأول"
+                                   onkeypress="handleEnterKey(event, 'fatherName')">
+                        </div>
+                        <div class="form-group">
+                            <label class="required">اسم الأب</label>
+                            <input type="text" id="fatherName" name="fatherName" required 
+                                   placeholder="اسم الأب"
+                                   onkeypress="handleEnterKey(event, 'motherName')">
+                        </div>
+                        <div class="form-group">
+                            <label class="required">الكنية</label>
+                            <input type="text" id="motherName" name="motherName" required 
+                                   placeholder="الكنية"
+                                   onkeypress="handleEnterKey(event, 'email')">
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="required">البريد الإلكتروني</label>
+                            <input type="email" id="email" name="email" required 
+                                   placeholder="example@email.com"
+                                   onkeypress="handleEnterKey(event, 'phone')">
+                        </div>
+                        <div class="form-group">
+                            <label class="required">رقم الهاتف</label>
+                            <input type="tel" id="phone" name="phone" required 
+                                   placeholder="09xxxxxxxx"
+                                   onkeypress="handleEnterKey(event, 'department')">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- القسم 3: المعلومات الأكاديمية -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-graduation-cap"></i>
+                        المعلومات الأكاديمية
+                    </h2>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="required">القسم/التخصص</label>
+                            <select id="department" name="department" required 
+                                   placeholder="تعويضات أسنان" value="تعويضات أسنان"
+                                   onkeypress="handleEnterKey(event, 'registrationType')">
+                                <option value="تعويضات أسنان">تعويضات أسنان</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="required">نوع التسجيل</label>
+                            <select id="registrationType" name="registrationType" required
+                                    onkeypress="handleEnterKey(event, 'studentClass')">
+                                <option value="">اختر نوع التسجيل</option>
+                                <option value="عام">عام</option>
+                                <option value="موازي">موازي</option>
+                                <option value="محول">محول</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="required">الفئة</label>
+                            <select id="studentClass" name="studentClass" required
+                                    onkeypress="handleEnterKey(event, 'studentStatus')">
+                                <option value="">اختر الفئة</option>
+                                <option value="أ">أ</option>
+                                <option value="ب">ب</option>
+                                <option value="ج">ج</option>
+                                <option value="د">د</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>ملاحظات</label>
+                        <textarea id="note" name="note" placeholder="أي ملاحظات إضافية..."
+                                  onkeypress="handleEnterKey(event, 'studyYear')"></textarea>
+                    </div>
+                </div>
+
+                <!-- القسم 4: الحالة الدراسية -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-chart-line"></i>
+                        الحالة الدراسية
+                    </h2>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="required">الحالة الدراسية</label>
+                            <select id="studentStatus" name="studentStatus" required
+                                    onkeypress="handleEnterKey(event, 'studyYear')">
+                                <option value="">اختر الحالة الدراسية</option>
+                                <option value="مستجد">مستجد</option>
+                                <option value="راسب">راسب</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="required">السنة الدراسية</label>
+                            <select id="studyYear" name="studyYear" required
+                                    onkeypress="handleEnterKey(event, 'statusNotes')">
+                                <option value="">اختر السنة الدراسية</option>
+                                <option value="سنة أولى">سنة أولى</option>
+                                <option value="سنة ثانية">سنة ثانية</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>ملاحظات الحالة</label>
+                        <textarea id="statusNotes" name="statusNotes" placeholder="ملاحظات حول الحالة الدراسية..."
+                                  onkeypress="handleEnterKey(event, 'submitBtn', true)"></textarea>
+                    </div>
+                </div>
+
+                <!-- أزرار الإجراء -->
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        <i class="fas fa-save"></i> إنشاء الحساب
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="goToHomePage()">
+                        <i class="fas fa-home"></i> الصفحة الرئيسية
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="clearForm()">
+                        <i class="fas fa-broom"></i> مسح النموذج
+                    </button>
+                </div>
+            </form>
+
+            <!-- مؤشر التحميل -->
+            <div class="loading" id="loading">
+                <div class="loading-spinner"></div>
+                <p>جاري إنشاء الحساب...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // التعامل مع مفتاح Enter للتنقل السريع
+        function handleEnterKey(event, nextFieldId, isSubmit = false) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                if (isSubmit) {
+                    createAccount();
+                } else {
+                    document.getElementById(nextFieldId).focus();
+                }
+            }
+        }
+
+        // تعبئة بيانات تجريبية
+        function fillSampleData() {
+            document.getElementById('studentId').value = '2024001';
+            document.getElementById('password').value = '123';
+            document.getElementById('confirmPassword').value = '123';
+            document.getElementById('firstName').value = 'محمد';
+            document.getElementById('fatherName').value = 'أحمد';
+            document.getElementById('motherName').value = 'المرعي';
+            document.getElementById('email').value = 'student@example.com';
+            document.getElementById('phone').value = '0912345678';
+            document.getElementById('department').value = 'تعويضات أسنان';
+            document.getElementById('registrationType').value = 'عام';
+            document.getElementById('studentClass').value = 'د';
+            document.getElementById('studentStatus').value = 'مستجد';
+            document.getElementById('studyYear').value = 'سنة أولى';
+            
+            showAlert('تم تعبئة بيانات تجريبية', 'info');
+        }
+
+        // التحقق من الرقم الجامعي
+        function checkStudentId() {
+            const studentId = document.getElementById('studentId').value.trim();
+            const checkBtn = document.getElementById('checkBtn');
+            const idStatus = document.getElementById('idStatus');
+
+            if (!studentId) {
+                showAlert('يرجى إدخال الرقم الجامعي أولاً', 'danger');
+                return;
+            }
+
+            // تعطيل الزر أثناء التحقق
+            checkBtn.disabled = true;
+            checkBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري التحقق...';
+
+            google.script.run
+                .withSuccessHandler(function(result) {
+                    if (result.exists) {
+                        idStatus.innerHTML = '<i class="fas fa-times-circle"></i> الرقم الجامعي مسجل مسبقاً';
+                        idStatus.className = 'id-status id-taken';
+                        idStatus.style.display = 'block';
+                        showAlert('الرقم الجامعي مسجل مسبقاً للطالب: ' + result.studentName, 'danger');
+                    } else {
+                        idStatus.innerHTML = '<i class="fas fa-check-circle"></i> الرقم الجامعي متاح';
+                        idStatus.className = 'id-status id-available';
+                        idStatus.style.display = 'block';
+                        showAlert('الرقم الجامعي متاح يمكن استخدامه', 'success');
+                        // الانتقال التلقائي للحقل التالي
+                        document.getElementById('password').focus();
+                    }
+                    checkBtn.disabled = false;
+                    checkBtn.innerHTML = '<i class="fas fa-search"></i> التحقق';
+                })
+                .withFailureHandler(function(error) {
+                    showAlert('حدث خطأ أثناء التحقق: ' + error.message, 'danger');
+                    checkBtn.disabled = false;
+                    checkBtn.innerHTML = '<i class="fas fa-search"></i> التحقق';
+                })
+                .checkStudentExists(studentId);
+        }
+
+        // إرسال النموذج
+        document.getElementById('createAccountForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            createAccount();
+        });
+
+        // إنشاء الحساب
+        function createAccount() {
+            const formData = {
+                studentId: document.getElementById('studentId').value.trim(),
+                password: document.getElementById('password').value,
+                confirmPassword: document.getElementById('confirmPassword').value,
+                firstName: document.getElementById('firstName').value.trim(),
+                fatherName: document.getElementById('fatherName').value.trim(),
+                motherName: document.getElementById('motherName').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                phone: document.getElementById('phone').value.trim(),
+                department: document.getElementById('department').value.trim(),
+                registrationType: document.getElementById('registrationType').value,
+                studentClass: document.getElementById('studentClass').value,
+                note: document.getElementById('note').value.trim(),
+                studentStatus: document.getElementById('studentStatus').value,
+                studyYear: document.getElementById('studyYear').value,
+                statusNotes: document.getElementById('statusNotes').value.trim()
+            };
+
+            // التحقق من البيانات
+            if (!validateForm(formData)) {
+                return;
+            }
+
+            // إظهار مؤشر التحميل
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('submitBtn').disabled = true;
+            document.getElementById('submitBtn').innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الحفظ...';
+
+            google.script.run
+                .withSuccessHandler(function(result) {
+                    document.getElementById('loading').style.display = 'none';
+                    document.getElementById('submitBtn').disabled = false;
+                    document.getElementById('submitBtn').innerHTML = '<i class="fas fa-save"></i> إنشاء الحساب';
+
+                    if (result.success) {
+                        showAlert(result.message, 'success');
+                        // لا يتم مسح النموذج تلقائياً
+                        // إعادة تعطيل زر التحقق
+                        document.getElementById('idStatus').style.display = 'none';
+                    } else {
+                        showAlert(result.message, 'danger');
+                    }
+                })
+                .withFailureHandler(function(error) {
+                    document.getElementById('loading').style.display = 'none';
+                    document.getElementById('submitBtn').disabled = false;
+                    document.getElementById('submitBtn').innerHTML = '<i class="fas fa-save"></i> إنشاء الحساب';
+                    showAlert('حدث خطأ: ' + error.message, 'danger');
+                })
+                .createStudentAccount(formData);
+        }
+
+        // التحقق من صحة البيانات
+        function validateForm(data) {
+            // التحقق من تطابق كلمة السر
+            if (data.password !== data.confirmPassword) {
+                showAlert('كلمة السر غير متطابقة', 'danger');
+                return false;
+            }
+
+            // التحقق من طول كلمة السر
+            if (data.password.length < 3) {
+                showAlert('كلمة السر يجب أن تكون 3 أحرف على الأقل', 'danger');
+                return false;
+            }
+
+            // التحقق من البريد الإلكتروني
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(data.email)) {
+                showAlert('صيغة البريد الإلكتروني غير صحيحة', 'danger');
+                return false;
+            }
+
+            // التحقق من الحقول المطلوبة
+            const requiredFields = [
+                'studentId', 'password', 'confirmPassword', 'firstName', 
+                'fatherName', 'motherName', 'email', 'phone', 'department',
+                'registrationType', 'studentClass', 'studentStatus', 'studyYear'
+            ];
+
+            for (const field of requiredFields) {
+                if (!data[field]) {
+                    showAlert('يرجى ملء جميع الحقول المطلوبة', 'danger');
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        // عرض التنبيهات
+        function showAlert(message, type) {
+            const alertDiv = document.getElementById('alertMessage');
+            alertDiv.textContent = message;
+            alertDiv.className = `alert alert-${type}`;
+            alertDiv.style.display = 'block';
+
+            // إخفاء التنبيه بعد 5 ثواني
+            setTimeout(() => {
+                alertDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        // مسح النموذج
+        function clearForm() {
+            document.getElementById('createAccountForm').reset();
+            document.getElementById('idStatus').style.display = 'none';
+            showAlert('تم مسح النموذج', 'info');
+        }
+
+        // العودة للصفحة الرئيسية
+        function goToHomePage() {
+            window.location.href = '<?= ScriptApp.getService().getUrl() ?>';
+        }
+
+        // التحقق من الرقم الجامعي عند تغييره
+        document.getElementById('studentId').addEventListener('input', function() {
+            document.getElementById('idStatus').style.display = 'none';
+        });
+
+        // التركيز على أول حقل عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('studentId').focus();
+        });
+    </script>
+</body>
+</html>

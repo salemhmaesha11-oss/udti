@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام الحضور والغياب - المعهد التقاني لطب الأسنان</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/quagga@0.12.1/dist/quagga.min.js"></script>
+    <style>
+        /* نفس الأنماط السابقة */
+        :root {
+            --primary: #1a4b7a;
+            --primary-light: #2c5e91;
+            --secondary: #d4af37;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --gray: #6c757d;
+            --border-radius: 12px;
+            --box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0;
+            padding: 0;
+            color: #333;
+            min-height: 100vh;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-bottom: 25px;
+            box-shadow: var(--box-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://drive.google.com/thumbnail?id=1WBYFxtmLUfuREUY1H5Uso5ltomjshWlq&sz=w1000') no-repeat center right;
+            background-size: contain;
+            opacity: 0.1;
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .logo img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .institute-info {
+            flex: 1;
+        }
+        
+        .institute-name {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+        
+        .institute-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .system-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--primary);
+            background: white;
+            padding: 15px 20px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            font-size: 1.4rem;
+            border-right: 5px solid var(--secondary);
+        }
+        
+        /* Card Styles */
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 25px;
+            transition: var(--transition);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light);
+            color: var(--primary);
+        }
+        
+        .card-header i {
+            font-size: 1.3rem;
+            color: var(--secondary);
+        }
+        
+        h1, h2, h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 1rem;
+        }
+        
+        select, input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 14px;
+            transition: var(--transition);
+            background: white;
+        }
+        
+        select:focus, input:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(26, 75, 122, 0.1);
+        }
+        
+        /* Button Styles */
+        .btn {
+            background: linear-gradient(to right, var(--primary), var(--primary-light));
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            font-family: 'Tajawal', sans-serif;
+            transition: var(--transition);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 3px 5px rgba(0,0,0,0.1);
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        
+        .btn:hover {
+            background: linear-gradient(to right, var(--primary-light), var(--primary));
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        
+        .btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .btn-success {
+            background: linear-gradient(to right, var(--success), #219653);
+        }
+        
+        .btn-success:hover {
+            background: linear-gradient(to right, #219653, #1e8449);
+        }
+        
+        .btn-warning {
+            background: linear-gradient(to right, var(--warning), #d68910);
+        }
+        
+        .btn-warning:hover {
+            background: linear-gradient(to right, #d68910, #b37409);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(to right, var(--danger), #c0392b);
+        }
+        
+        .btn-danger:hover {
+            background: linear-gradient(to right, #c0392b, #a93226);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(to right, var(--gray), #5a6268);
+        }
+        
+        .btn-secondary:hover {
+            background: linear-gradient(to right, #5a6268, #495057);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Attendance Section */
+        .attendance-section {
+            display: none;
+            margin-top: 20px;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .stat-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            text-align: center;
+            border-top: 4px solid var(--primary);
+            transition: var(--transition);
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--primary);
+            line-height: 1;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-top: 8px;
+            font-weight: 600;
+        }
+        
+        /* Students Grid */
+        .students-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin: 20px 0;
+            max-height: 500px;
+            overflow-y: auto;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .student-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            transition: var(--transition);
+            position: relative;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+        }
+        
+        .student-card.present {
+            border-color: var(--success);
+            background: linear-gradient(to bottom right, #f0fff0, #e0f7e0);
+        }
+        
+        .student-card.absent {
+            border-color: var(--danger);
+            background: linear-gradient(to bottom right, #fff0f0, #ffe0e0);
+        }
+        
+        .student-card.pending {
+            border-color: var(--warning);
+            background: linear-gradient(to bottom right, #fffaf0, #fff0e0);
+        }
+        
+        .student-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .student-name {
+            font-size: 1.1rem;
+            color: var(--dark);
+            font-weight: 600;
+            flex: 1;
+        }
+        
+        .student-id {
+            font-size: 0.9rem;
+            color: var(--gray);
+            background: rgba(0,0,0,0.05);
+            padding: 3px 8px;
+            border-radius: 10px;
+        }
+        
+        .student-year {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-top: 5px;
+            text-align: center;
+            background: rgba(0,0,0,0.05);
+            padding: 3px 8px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+        
+        .attendance-controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .attendance-btn {
+            flex: 1;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        
+        .present-btn {
+            background: var(--success);
+            color: white;
+        }
+        
+        .present-btn:hover {
+            background: #219653;
+        }
+        
+        .absent-btn {
+            background: var(--danger);
+            color: white;
+        }
+        
+        .absent-btn:hover {
+            background: #c0392b;
+        }
+        
+        .toggle-btn {
+            background: var(--warning);
+            color: white;
+        }
+        
+        .toggle-btn:hover {
+            background: #d68910;
+        }
+        
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 15px;
+            color: white;
+            font-size: 13px;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 8px;
+        }
+        
+        .present-badge {
+            background: linear-gradient(to right, var(--success), #45a049);
+        }
+        
+        .absent-badge {
+            background: linear-gradient(to right, var(--danger), #d32f2f);
+        }
+        
+        .pending-badge {
+            background: linear-gradient(to right, var(--warning), #e67e22);
+        }
+        
+        /* Controls */
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        /* Alert Styles */
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            font-size: 0.9rem;
+        }
+        
+        .alert-success {
+            background: linear-gradient(to right, #e8f5e8, #d0ebd0);
+            border: 1px solid var(--success);
+            color: #2e7d32;
+        }
+        
+        .alert-error {
+            background: linear-gradient(to right, #ffebee, #ffcdd2);
+            border: 1px solid var(--danger);
+            color: #c62828;
+        }
+        
+        .alert-warning {
+            background: linear-gradient(to right, #fff3e0, #ffe0b2);
+            border: 1px solid var(--warning);
+            color: #ef6c00;
+        }
+        
+        .alert-info {
+            background: linear-gradient(to right, #e3f2fd, #bbdefb);
+            border: 1px solid #2196f3;
+            color: #1565c0;
+        }
+        
+        .timestamp {
+            font-size: 11px;
+            color: var(--gray);
+            margin-top: 5px;
+            text-align: center;
+            font-style: italic;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes quickFade {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+            30% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            70% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+        }
+        
+        .pulse {
+            animation: pulse 0.3s ease-in-out;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        
+        /* Quick Success */
+        .quick-success {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(39, 174, 96, 0.95);
+            color: white;
+            padding: 20px 25px;
+            border-radius: 10px;
+            font-weight: bold;
+            z-index: 1001;
+            animation: quickFade 1.5s ease-in-out;
+            display: none;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            font-size: 1rem;
+            max-width: 80%;
+        }
+        
+        /* Back Button */
+        .back-button {
+            position: relative;
+            top: 0;
+            left: 0;
+            background: var(--gray);
+            margin-bottom: 15px;
+            width: auto;
+            padding: 10px 15px;
+        }
+        
+        .back-button:hover {
+            background: #545b62;
+        }
+        
+        /* Loading */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .loading-spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Validation Warning */
+        .validation-warning {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 15px 0;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        /* Barcode Scanner Styles */
+        .barcode-section {
+            display: none;
+            margin-top: 20px;
+        }
+        
+        .scanner-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        #barcode-scanner {
+            width: 100%;
+            height: 300px;
+            background-color: #000;
+        }
+        
+        .scanner-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0,0,0,0.5);
+            color: white;
+            z-index: 10;
+        }
+        
+        .scanner-frame {
+            width: 80%;
+            height: 150px;
+            border: 2px solid var(--secondary);
+            border-radius: 10px;
+            position: relative;
+        }
+        
+        .scanner-frame::before, .scanner-frame::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--secondary);
+        }
+        
+        .scanner-frame::before {
+            top: -2px;
+            left: -2px;
+            border-right: none;
+            border-bottom: none;
+        }
+        
+        .scanner-frame::after {
+            bottom: -2px;
+            right: -2px;
+            border-left: none;
+            border-top: none;
+        }
+        
+        .scanner-instructions {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        .scanner-controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            justify-content: center;
+        }
+        
+        .scanner-controls .btn {
+            width: auto;
+            padding: 10px 15px;
+        }
+        
+        .manual-input-section {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border: 1px solid #e9ecef;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .logo {
+                width: 70px;
+                height: 70px;
+            }
+            
+            .logo img {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .institute-name {
+                font-size: 1.5rem;
+            }
+            
+            .institute-subtitle {
+                font-size: 1rem;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .controls {
+                flex-direction: column;
+            }
+            
+            .attendance-controls {
+                flex-direction: column;
+            }
+            
+            .scanner-controls {
+                flex-direction: column;
+            }
+        }
+        
+        @media (min-width: 768px) {
+            .students-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .controls {
+                flex-direction: row;
+            }
+            
+            .controls .btn {
+                width: auto;
+                flex: 1;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .students-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .stats-container {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="quick-success" id="quick-success"></div>
+    
+    <div class="container">
+        <button class="btn btn-secondary back-button" onclick="goBack()">
+            <i class="fas fa-arrow-left"></i> العودة للرئيسية
+        </button>
+        
+        <div class="header">
+            <div class="header-content">
+                <div class="logo-container">
+                    <div class="logo">
+                        <img src="https://drive.google.com/thumbnail?id=1WBYFxtmLUfuREUY1H5Uso5ltomjshWlq&sz=w1000" alt="شعار المعهد التقاني لطب الأسنان">
+                    </div>
+                    <div class="institute-info">
+                        <h1 class="institute-name">المعهد التقاني لطب الأسنان</h1>
+                        <p class="institute-subtitle">جامعة اللاذقية - نظام الحضور والغياب الإلكتروني</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="system-title">
+            <i class="fas fa-chalkboard-teacher"></i> نظام الحضور والغياب الإلكتروني
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-cogs"></i>
+                <h2>إعدادات الجلسة</h2>
+            </div>
+            
+            <div class="form-group">
+                <label for="course-select"><i class="fas fa-book"></i> اختر المادة:</label>
+                <select id="course-select">
+                    <option value="">-- اختر المادة --</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="year-select"><i class="fas fa-calendar-alt"></i> السنة الدراسية:</label>
+                <select id="year-select">
+                    <option value="ثانية">سنة ثانية</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="class-select"><i class="fas fa-users"></i> اختر الفئة:</label>
+                <select id="class-select">
+                    <option value="">-- اختر الفئة --</option>
+                    <option value="أ">فئة أ</option>
+                    <option value="ب">فئة ب</option>
+                    <option value="ج">فئة ج</option>
+                    <option value="د">فئة د</option>
+                </select>
+            </div>
+            
+            <button class="btn btn-success" onclick="startAttendanceSession()">
+                <i class="fas fa-play-circle"></i> بدء جلسة الحضور
+            </button>
+        </div>
+        
+        <div class="loading" id="loading">
+            <div class="loading-spinner"></div>
+            <p>جاري تحميل البيانات...</p>
+        </div>
+        
+        <div class="attendance-section" id="attendance-section">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-clipboard-list"></i>
+                    <h2>جلسة الحضور النشطة</h2>
+                </div>
+                
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle"></i>
+                    <span id="session-info">جلسة الحضور النشطة: <strong id="current-course"></strong> - الفئة <strong id="current-class"></strong></span>
+                </div>
+                
+                <!-- تحذير التحقق -->
+                <div class="validation-warning" id="validation-warning" style="display: none;">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span id="warning-text">يجب تحديد حالة جميع الطلاب قبل إنهاء الجلسة</span>
+                </div>
+                
+                <div class="stats-container">
+                    <div class="stat-box">
+                        <div class="stat-number" id="total-students">0</div>
+                        <div class="stat-label">إجمالي الطلاب</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number" id="present-count">0</div>
+                        <div class="stat-label">الحاضرين</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number" id="absent-count">0</div>
+                        <div class="stat-label">الغائبين</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number" id="pending-count">0</div>
+                        <div class="stat-label">بانتظار التسجيل</div>
+                    </div>
+                </div>
+                
+                <!-- قسم الباركود -->
+                <div class="barcode-section" id="barcode-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="fas fa-barcode"></i>
+                            <h3>مسح الباركود</h3>
+                        </div>
+                        
+                        <div class="scanner-container">
+                            <div id="barcode-scanner"></div>
+                            <div class="scanner-overlay" id="scanner-overlay">
+                                <div class="scanner-frame"></div>
+                                <div class="scanner-instructions">
+                                    ضع الباركود داخل الإطار ليتم مسحه تلقائياً
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="scanner-controls">
+                            <button class="btn btn-success" id="start-scanner-btn" onclick="startBarcodeScanner()">
+                                <i class="fas fa-camera"></i> تشغيل الماسح
+                            </button>
+                            <button class="btn btn-danger" id="stop-scanner-btn" onclick="stopBarcodeScanner()" style="display: none;">
+                                <i class="fas fa-stop"></i> إيقاف الماسح
+                            </button>
+                            <button class="btn btn-secondary" onclick="switchCamera()">
+                                <i class="fas fa-sync-alt"></i> تبديل الكاميرا
+                            </button>
+                        </div>
+                        
+                        <div class="manual-input-section">
+                            <div class="form-group">
+                                <label for="manual-barcode-input"><i class="fas fa-keyboard"></i> إدخال رقم الطالب يدوياً:</label>
+                                <input type="text" id="manual-barcode-input" placeholder="أدخل رقم الطالب">
+                            </div>
+                            <button class="btn btn-primary" onclick="processManualBarcode()">
+                                <i class="fas fa-check"></i> تسجيل الحضور
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3><i class="fas fa-list"></i> قائمة الطلاب</h3>
+                <div class="students-grid" id="students-grid"></div>
+                
+                <div class="controls">
+                    <button class="btn btn-warning" onclick="resetAttendance()">
+                        <i class="fas fa-undo"></i> إعادة تعيين
+                    </button>
+                    <button class="btn btn-danger" onclick="markSelectedAbsent()">
+                        <i class="fas fa-exclamation-triangle"></i> تسجيل إنذارات للغائبين فقط
+                    </button>
+                    <button class="btn btn-success" onclick="completeSession()">
+                        <i class="fas fa-check-double"></i> إنهاء الجلسة وحفظ البيانات
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // المتغيرات العامة المحسنة
+        let attendanceData = {};
+        let currentCourse = '';
+        let currentClass = '';
+        let allStudents = [];
+        let isScannerActive = false;
+        let currentCamera = 'environment'; // 'environment' للكاميرا الخلفية، 'user' للأمامية
+
+        // عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCourses();
+        });
+        
+        // جلب قائمة المواد من السيرفر
+        function loadCourses() {
+            showLoading(true);
+            
+            google.script.run.withSuccessHandler(function(result) {
+                showLoading(false);
+                
+                const courseSelect = document.getElementById('course-select');
+                courseSelect.innerHTML = '<option value="">-- اختر المادة --</option>';
+                
+                if (result.success && result.courses && result.courses.length > 0) {
+                    result.courses.forEach(course => {
+                        const option = document.createElement('option');
+                        option.value = course.code || course.name;
+                        option.textContent = course.name || course.code;
+                        courseSelect.appendChild(option);
+                    });
+                } else {
+                    // إضافة مواد افتراضية في حالة عدم توفر البيانات
+                    const defaultCourses = [
+                        'تشريح الأسنان',
+                        'مواد طب الأسنان الوقائي',
+                        'علم الأدوية',
+                        'علم الأمراض',
+                        'الاستعاضة الصناعية'
+                    ];
+                    
+                    defaultCourses.forEach(course => {
+                        const option = document.createElement('option');
+                        option.value = course;
+                        option.textContent = course;
+                        courseSelect.appendChild(option);
+                    });
+                }
+            }).withFailureHandler(function(error) {
+                showLoading(false);
+                showAlert('حدث خطأ في جلب قائمة المواد: ' + error.message, 'error');
+            }).getCoursesFromSheet();
+        }
+
+        // دالة التحقق من تحديد جميع الطلاب
+        function validateAllStudentsMarked() {
+            const pendingStudents = Object.values(attendanceData).filter(s => s.status === 'pending');
+            return pendingStudents.length === 0;
+        }
+
+        // دالة عرض/إخفاء تحذير التحقق
+        function toggleValidationWarning(show, message = 'يجب تحديد حالة جميع الطلاب قبل إنهاء الجلسة') {
+            const warningDiv = document.getElementById('validation-warning');
+            const warningText = document.getElementById('warning-text');
+            
+            if (show) {
+                warningText.textContent = message;
+                warningDiv.style.display = 'block';
+            } else {
+                warningDiv.style.display = 'none';
+            }
+        }
+
+        // دالة إنهاء الجلسة وحفظ البيانات
+        function completeSession() {
+            if (Object.keys(attendanceData).length === 0) {
+                showAlert('لا يوجد جلسة نشطة لإنهائها', 'warning');
+                return;
+            }
+
+            // التحقق من تحديد جميع الطلاب
+            if (!validateAllStudentsMarked()) {
+                const pendingCount = Object.values(attendanceData).filter(s => s.status === 'pending').length;
+                toggleValidationWarning(true, `يوجد ${pendingCount} طالب لم يتم تحديد حالتهم. يجب تحديد جميع الطلاب قبل إنهاء الجلسة.`);
+                return;
+            }
+
+            // إخفاء تحذير التحقق إذا كان ظاهراً
+            toggleValidationWarning(false);
+
+            if (confirm('هل تريد إنهاء الجلسة وحفظ بيانات الحضور والغياب؟')) {
+                showLoading(true);
+        
+                // تحويل البيانات للتنسيق المطلوب
+                const attendanceRecords = Object.values(attendanceData)
+                    .filter(s => s.status === 'present' || s.status === 'absent')
+                    .map(student => {
+                        return {
+                            id: student.id,
+                            name: student.name,
+                            course: currentCourse,
+                            class: currentClass,
+                            time: student.timestamp,
+                            date: new Date().toLocaleDateString('ar-EG'),
+                            status: student.status
+                        };
+                    });
+        
+                // إرسال البيانات إلى السيرفر
+                google.script.run
+                    .withSuccessHandler(function(result) {
+                        showLoading(false);
+        
+                        if (result.success) {
+                            let successMessage = `✅ تم حفظ بيانات الحضور بنجاح لـ ${result.recordsCount} طالب`;
+                            
+                            if (result.absenceReport && result.absenceReport.absentCount > 0) {
+                                successMessage += ` وتم تسجيل ${result.absenceReport.absentCount} إنذار غياب`;
+                            }
+                            
+                            showAlert(successMessage, 'success');
+                            resetSession();
+                        } else {
+                            showAlert('❌ فشل في حفظ البيانات: ' + result.message, 'error');
+                        }
+                    })
+                    .withFailureHandler(function(error) {
+                        showLoading(false);
+                        showAlert('❌ حدث خطأ أثناء الحفظ: ' + error.message, 'error');
+                    })
+                    .saveAttendanceAndRegisterAbsence({
+                        attendanceData: JSON.stringify(attendanceRecords),
+                        course: currentCourse,
+                        classGroup: currentClass,
+                        markAbsentOnly: false, // تسجيل الغياب لجميع المحددين
+                        endSession: true // إنهاء الجلسة
+                    });
+            }
+        }
+
+        // إظهار/إخفاء مؤشر التحميل
+        function showLoading(show) {
+            document.getElementById('loading').style.display = show ? 'block' : 'none';
+        }
+        
+        // العودة للصفحة الرئيسية
+        function goBack() {
+            window.location.href = '<?= ScriptApp.getService().getUrl() ?>';
+        }
+        
+        // بدء جلسة الحضور المحسنة
+        function startAttendanceSession() {
+            currentCourse = document.getElementById('course-select').value;
+            currentClass = document.getElementById('class-select').value;
+            const selectedYear = document.getElementById('year-select').value;
+
+            if (!currentCourse || !currentClass) {
+                showAlert('يرجى اختيار المادة والفئة أولاً', 'error');
+                return;
+            }
+
+            showLoading(true);
+
+            // جلب قائمة الطلاب مع فلترة السنة
+            google.script.run.withSuccessHandler(function(students) {
+                showLoading(false);
+
+                if (!students || students.length === 0) {
+                    showAlert('لا يوجد طلاب مسجلين في هذه الفئة والسنة المحددة', 'error');
+                    return;
+                }
+
+                allStudents = students;
+
+                // تهيئة بيانات الحضور
+                initializeAttendanceData(students);
+                
+                // إظهار قسم الحضور
+                document.getElementById('attendance-section').style.display = 'block';
+                document.getElementById('current-course').textContent = currentCourse;
+                document.getElementById('current-class').textContent = currentClass;
+
+                // إضافة معلومات السنة إذا تم اختيارها
+                let yearInfo = '';
+                if (selectedYear) {
+                    yearInfo = ` - السنة ${selectedYear}`;
+                }
+                document.getElementById('session-info').innerHTML = 
+                    `جلسة الحضور النشطة: <strong>${currentCourse}</strong> - الفئة <strong>${currentClass}</strong>${yearInfo}`;
+
+                // إظهار قسم الباركود
+                document.getElementById('barcode-section').style.display = 'block';
+
+                // تحديث الإحصائيات
+                updateStatistics();
+
+                // إخفاء لوحة التحكم
+                document.querySelector('.card').style.display = 'none';
+
+                let yearMessage = selectedYear ? ` للسنة ${selectedYear}` : '';
+                showAlert(`تم بدء جلسة الحضور للفئة ${currentClass}${yearMessage} في مادة ${currentCourse}`, 'success');
+                
+            }).withFailureHandler(function(error) {
+                showLoading(false);
+                showAlert('حدث خطأ في جلب قائمة الطلاب: ' + error.message, 'error');
+            }).getStudentsByClass(currentClass, selectedYear);
+        }
+        
+        // تهيئة بيانات الحضور المحسنة
+        function initializeAttendanceData(students) {
+            attendanceData = {};
+            students.forEach(student => {
+                const studentId = student.id.toString().trim();
+                attendanceData[studentId] = {
+                    id: studentId,
+                    name: student.name,
+                    status: 'pending', // pending, present, absent
+                    timestamp: null,
+                    year: student.year || 'غير محدد'
+                };
+            });
+            
+            renderStudentsGrid();
+        }
+        
+        // عرض قائمة الطلاب مع أزرار التحكم
+        function renderStudentsGrid() {
+            const grid = document.getElementById('students-grid');
+            grid.innerHTML = '';
+    
+            if (Object.keys(attendanceData).length === 0) {
+                grid.innerHTML = '<div class="alert alert-info" style="grid-column: 1/-1; text-align: center;">لا يوجد طلاب في هذه الفئة والسنة المحددة</div>';
+                return;
+            }
+    
+            Object.values(attendanceData).forEach(student => {
+                const card = document.createElement('div');
+                card.className = `student-card ${student.status} fade-in`;
+                card.id = `student-${student.id}`;
+        
+                // تحديد الأزرار بناءً على حالة الطالب
+                let buttons = '';
+                if (student.status === 'pending') {
+                    buttons = `
+                        <button class="attendance-btn present-btn" onclick="markStudentPresent('${student.id}')">
+                            <i class="fas fa-check"></i> حاضر
+                        </button>
+                        <button class="attendance-btn absent-btn" onclick="markStudentAbsent('${student.id}')">
+                            <i class="fas fa-times"></i> غائب
+                        </button>
+                    `;
+                } else if (student.status === 'present') {
+                    buttons = `
+                        <button class="attendance-btn toggle-btn" onclick="toggleStudentAttendance('${student.id}')">
+                            <i class="fas fa-sync-alt"></i> إلغاء الحضور
+                        </button>
+                    `;
+                } else if (student.status === 'absent') {
+                    buttons = `
+                        <button class="attendance-btn toggle-btn" onclick="toggleStudentAttendance('${student.id}')">
+                            <i class="fas fa-sync-alt"></i> إلغاء الغياب
+                        </button>
+                    `;
+                }
+        
+                // إضافة معلومات السنة إذا كانت متوفرة
+                const yearInfo = student.year && student.year !== 'غير محدد' ? 
+                    `<div class="student-year">السنة: ${student.year}</div>` : '';
+        
+                card.innerHTML = `
+                    <div class="student-info">
+                        <div class="student-name">${student.name}</div>
+                        <div class="student-id">${student.id}</div>
+                    </div>
+                    ${yearInfo}
+                    <div class="attendance-controls">
+                        ${buttons}
+                    </div>
+                    ${student.timestamp ? `<div class="timestamp">تم التسجيل: ${student.timestamp}</div>` : ''}
+                `;
+        
+                grid.appendChild(card);
+            });
+        }
+        
+        // تسجيل حضور طالب
+        function markStudentPresent(studentId) {
+            if (!attendanceData[studentId]) {
+                console.error('❌ الطالب غير موجود في attendanceData:', studentId);
+                showAlert("خطأ في بيانات الطالب", "error");
+                return;
+            }
+    
+            const now = new Date();
+            attendanceData[studentId].status = 'present';
+            attendanceData[studentId].timestamp = now.toLocaleTimeString('ar-EG');
+    
+            console.log('✅ تم تحديث حالة الطالب:', attendanceData[studentId]);
+    
+            // تحديث العرض
+            updateStudentCard(studentId);
+            updateStatistics();
+            
+            // التحقق من حالة جميع الطلاب وإخفاء التحذير إذا تم تحديد الجميع
+            if (validateAllStudentsMarked()) {
+                toggleValidationWarning(false);
+            }
+
+            // تأثير النجاح
+            showQuickSuccess(`تم تسجيل حضور ${attendanceData[studentId].name}`);
+        }
+        
+        // تسجيل غياب طالب
+        function markStudentAbsent(studentId) {
+            if (!attendanceData[studentId]) {
+                console.error('❌ الطالب غير موجود في attendanceData:', studentId);
+                showAlert("خطأ في بيانات الطالب", "error");
+                return;
+            }
+    
+            const now = new Date();
+            attendanceData[studentId].status = 'absent';
+            attendanceData[studentId].timestamp = now.toLocaleTimeString('ar-EG');
+    
+            console.log('✅ تم تحديث حالة الطالب:', attendanceData[studentId]);
+    
+            // تحديث العرض
+            updateStudentCard(studentId);
+            updateStatistics();
+            
+            // التحقق من حالة جميع الطلاب وإخفاء التحذير إذا تم تحديد الجميع
+            if (validateAllStudentsMarked()) {
+                toggleValidationWarning(false);
+            }
+
+            // تأثير النجاح
+            showQuickSuccess(`تم تسجيل غياب ${attendanceData[studentId].name}`);
+        }
+        
+        function markSelectedAbsent() {
+            const absentStudents = Object.values(attendanceData).filter(s => s.status === 'absent');
+    
+            if (absentStudents.length === 0) {
+                showAlert('لم يتم تحديد أي طالب كغائب', 'warning');
+                return;
+            }
+    
+            if (confirm(`هل تريد تسجيل ${absentStudents.length} إنذار غياب للطلاب المحددين فقط؟`)) {
+                showLoading(true);
+        
+                const allStudentsData = Object.values(attendanceData).map(student => ({
+                    id: student.id,
+                    name: student.name,
+                    course: currentCourse,
+                    class: currentClass,
+                    time: student.timestamp,
+                    date: new Date().toLocaleDateString('ar-EG'),
+                    status: student.status
+                }));
+        
+                google.script.run
+                    .withSuccessHandler(function(result) {
+                        showLoading(false);
+                        if (result.success) {
+                            showAlert(`✅ تم تسجيل ${absentStudents.length} إنذار غياب بنجاح`, 'success');
+                        }
+                    })
+                    .saveAttendanceAndRegisterAbsence({
+                        attendanceData: JSON.stringify(allStudentsData),
+                        course: currentCourse,
+                        classGroup: currentClass,
+                        markAbsentOnly: true // ✅ هذا ما يضمن إرسال الإنذارات
+                    });
+            }
+        }
+        
+        // تبديل حالة الطالب (إلغاء الحضور/الغياب)
+        function toggleStudentAttendance(studentId) {
+            if (!attendanceData[studentId]) {
+                console.error('❌ الطالب غير موجود في attendanceData:', studentId);
+                showAlert("خطأ في بيانات الطالب", "error");
+                return;
+            }
+    
+            // إعادة الطالب إلى حالة الانتظار
+            attendanceData[studentId].status = 'pending';
+            attendanceData[studentId].timestamp = null;
+    
+            console.log('✅ تم إلغاء حالة الطالب:', attendanceData[studentId]);
+    
+            // تحديث العرض
+            updateStudentCard(studentId);
+            updateStatistics();
+            
+            // إظهار تحذير التحقق
+            toggleValidationWarning(true);
+
+            // تأثير النجاح
+            showQuickSuccess(`تم إلغاء حالة ${attendanceData[studentId].name}`);
+        }
+        
+        // تحديث بطاقة الطالب
+        function updateStudentCard(studentId) {
+            const card = document.getElementById(`student-${studentId}`);
+            if (!card) return;
+            
+            const student = attendanceData[studentId];
+            card.className = `student-card ${student.status} fade-in`;
+            
+            // تحديد الأزرار بناءً على حالة الطالب
+            let buttons = '';
+            if (student.status === 'pending') {
+                buttons = `
+                    <button class="attendance-btn present-btn" onclick="markStudentPresent('${student.id}')">
+                        <i class="fas fa-check"></i> حاضر
+                    </button>
+                    <button class="attendance-btn absent-btn" onclick="markStudentAbsent('${student.id}')">
+                        <i class="fas fa-times"></i> غائب
+                    </button>
+                `;
+            } else if (student.status === 'present') {
+                buttons = `
+                    <button class="attendance-btn toggle-btn" onclick="toggleStudentAttendance('${student.id}')">
+                        <i class="fas fa-sync-alt"></i> إلغاء الحضور
+                    </button>
+                `;
+            } else if (student.status === 'absent') {
+                buttons = `
+                    <button class="attendance-btn toggle-btn" onclick="toggleStudentAttendance('${student.id}')">
+                        <i class="fas fa-sync-alt"></i> إلغاء الغياب
+                    </button>
+                `;
+            }
+            
+            // إضافة معلومات السنة إذا كانت متوفرة
+            const yearInfo = student.year && student.year !== 'غير محدد' ? 
+                `<div class="student-year">السنة: ${student.year}</div>` : '';
+            
+            card.innerHTML = `
+                <div class="student-info">
+                    <div class="student-name">${student.name}</div>
+                    <div class="student-id">${student.id}</div>
+                </div>
+                ${yearInfo}
+                <div class="attendance-controls">
+                    ${buttons}
+                </div>
+                ${student.timestamp ? `<div class="timestamp">تم التسجيل: ${student.timestamp}</div>` : ''}
+            `;
+            
+            // تأثير النبض
+            card.classList.add('pulse');
+            setTimeout(() => {
+                card.classList.remove('pulse');
+            }, 300);
+        }
+        
+        // إعادة تعيين بيانات الحضور
+        function resetAttendance() {
+            if (Object.keys(attendanceData).length === 0) {
+                showAlert('لا يوجد بيانات حضور لإعادة تعيينها', 'warning');
+                return;
+            }
+            
+            if (confirm('هل تريد إعادة تعيين جميع بيانات الحضور؟')) {
+                initializeAttendanceData(allStudents);
+                updateStatistics();
+                toggleValidationWarning(true); // إظهار التحذير بعد إعادة التعيين
+                showAlert('تم إعادة تعيين بيانات الحضور', 'info');
+            }
+        }
+        
+        // تحديث الإحصائيات
+        function updateStatistics() {
+            const total = Object.keys(attendanceData).length;
+            const present = Object.values(attendanceData).filter(s => s.status === 'present').length;
+            const absent = Object.values(attendanceData).filter(s => s.status === 'absent').length;
+            const pending = Object.values(attendanceData).filter(s => s.status === 'pending').length;
+            
+            document.getElementById('total-students').textContent = total;
+            document.getElementById('present-count').textContent = present;
+            document.getElementById('absent-count').textContent = absent;
+            document.getElementById('pending-count').textContent = pending;
+        }
+        
+        // إعادة تعيين الجلسة
+        function resetSession() {
+            // إيقاف الماسح الضوئي إذا كان نشطاً
+            if (isScannerActive) {
+                stopBarcodeScanner();
+            }
+            
+            attendanceData = {};
+            allStudents = [];
+            currentCourse = '';
+            currentClass = '';
+            
+            document.getElementById('students-grid').innerHTML = '';
+            document.getElementById('attendance-section').style.display = 'none';
+            document.getElementById('barcode-section').style.display = 'none';
+            
+            document.querySelector('.card').style.display = 'block';
+            
+            document.getElementById('course-select').value = '';
+            document.getElementById('class-select').value = '';
+            
+            // إعادة تعيين الإحصائيات
+            document.getElementById('total-students').textContent = '0';
+            document.getElementById('present-count').textContent = '0';
+            document.getElementById('absent-count').textContent = '0';
+            document.getElementById('pending-count').textContent = '0';
+            
+            // إخفاء تحذير التحقق
+            toggleValidationWarning(false);
+        }
+        
+        // تأثير النجاح السريع
+        function showQuickSuccess(message) {
+            const quickSuccess = document.getElementById('quick-success');
+            quickSuccess.innerHTML = `<i class="fas fa-check-circle"></i> ${message}`;
+            quickSuccess.style.display = 'block';
+            
+            setTimeout(() => {
+                quickSuccess.style.display = 'none';
+            }, 1500);
+        }
+        
+        // دالة لعرض التنبيهات
+        function showAlert(message, type = 'error') {
+            // إنشاء عنصر التنبيه
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type}`;
+            
+            const icon = type === 'error' ? 'fa-exclamation-circle' : 
+                        type === 'success' ? 'fa-check-circle' : 
+                        type === 'warning' ? 'fa-exclamation-triangle' : 'fa-info-circle';
+            
+            alertDiv.innerHTML = `<i class="fas ${icon}"></i> ${message}`;
+            
+            // إضافة التنبيه في بداية container
+            const container = document.querySelector('.container');
+            container.insertBefore(alertDiv, container.firstChild);
+            
+            // إزالة التنبيه بعد 5 ثواني
+            setTimeout(() => {
+                if (alertDiv.parentNode) {
+                    alertDiv.parentNode.removeChild(alertDiv);
+                }
+            }, 5000);
+        }
+
+        // ========== وظائف قارئ الباركود ==========
+        
+        // بدء تشغيل قارئ الباركود
+        function startBarcodeScanner() {
+            if (isScannerActive) return;
+            
+            const scannerContainer = document.getElementById('barcode-scanner');
+            const overlay = document.getElementById('scanner-overlay');
+            
+            // إخفاء التعليمات عند بدء التشغيل
+            overlay.style.display = 'none';
+            
+            // تهيئة QuaggaJS
+            Quagga.init({
+                inputStream: {
+                    name: "Live",
+                    type: "LiveStream",
+                    target: scannerContainer,
+                    constraints: {
+                        width: 640,
+                        height: 480,
+                        facingMode: currentCamera // استخدام الكاميرا المحددة
+                    }
+                },
+                decoder: {
+                    readers: [
+                        "code_128_reader",
+                        "ean_reader",
+                        "ean_8_reader",
+                        "code_39_reader",
+                        "code_39_vin_reader",
+                        "codabar_reader",
+                        "upc_reader",
+                        "upc_e_reader"
+                    ]
+                },
+                locator: {
+                    patchSize: "medium",
+                    halfSample: true
+                },
+                numOfWorkers: 2,
+                frequency: 10,
+                debug: {
+                    drawBoundingBox: true,
+                    showFrequency: true,
+                    drawScanline: true,
+                    showPattern: true
+                },
+                locate: true
+            }, function(err) {
+                if (err) {
+                    console.error('خطأ في تهيئة الماسح:', err);
+                    showAlert('❌ تعذر تشغيل الماسح الضوئي: ' + err.message, 'error');
+                    overlay.style.display = 'flex';
+                    return;
+                }
+                
+                console.log('✅ تم تهيئة الماسح الضوئي بنجاح');
+                Quagga.start();
+                isScannerActive = true;
+                
+                // تحديث الأزرار
+                document.getElementById('start-scanner-btn').style.display = 'none';
+                document.getElementById('stop-scanner-btn').style.display = 'inline-flex';
+                
+                showAlert('تم تشغيل الماسح الضوئي بنجاح', 'success');
+            });
+            
+            // استقبال النتائج
+            Quagga.onDetected(function(result) {
+                if (result && result.codeResult && result.codeResult.code) {
+                    const code = result.codeResult.code;
+                    console.log('تم مسح الباركود:', code);
+                    processScannedBarcode(code);
+                    
+                    // إضافة تأثير صوتي (اختياري)
+                    playBeepSound();
+                }
+            });
+        }
+        
+        // إيقاف قارئ الباركود
+        function stopBarcodeScanner() {
+            if (!isScannerActive) return;
+            
+            Quagga.stop();
+            isScannerActive = false;
+            
+            // إعادة عرض التعليمات
+            document.getElementById('scanner-overlay').style.display = 'flex';
+            
+            // تحديث الأزرار
+            document.getElementById('start-scanner-btn').style.display = 'inline-flex';
+            document.getElementById('stop-scanner-btn').style.display = 'none';
+            
+            showAlert('تم إيقاف الماسح الضوئي', 'info');
+        }
+        
+        // تبديل الكاميرا
+        function switchCamera() {
+            if (isScannerActive) {
+                stopBarcodeScanner();
+            }
+            
+            // تبديل نوع الكاميرا
+            currentCamera = currentCamera === 'environment' ? 'user' : 'environment';
+            
+            showAlert(`تم التبديل إلى الكاميرا ${currentCamera === 'environment' ? 'الخلفية' : 'الأمامية'}`, 'info');
+            
+            // إعادة تشغيل الماسح إذا كان نشطاً سابقاً
+            if (document.getElementById('stop-scanner-btn').style.display !== 'none') {
+                setTimeout(startBarcodeScanner, 500);
+            }
+        }
+        
+        // معالجة الباركود الممسوح
+        function processScannedBarcode(code) {
+            // تنظيف الرقم من أي أحرف غير مرغوبة
+            const cleanCode = code.toString().trim();
+            
+            console.log('معالجة الباركود:', cleanCode);
+            
+            // التحقق من وجود الطالب في القائمة
+            if (attendanceData[cleanCode]) {
+                // تسجيل حضور الطالب
+                markStudentPresent(cleanCode);
+                
+                // تأثير بصري للنجاح
+                const studentCard = document.getElementById(`student-${cleanCode}`);
+                if (studentCard) {
+                    studentCard.classList.add('pulse');
+                    setTimeout(() => {
+                        studentCard.classList.remove('pulse');
+                    }, 1000);
+                }
+            } else {
+                showAlert(`❌ الرقم ${cleanCode} غير مسجل في القائمة`, 'error');
+            }
+        }
+        
+        // معالجة الإدخال اليدوي
+        function processManualBarcode() {
+            const input = document.getElementById('manual-barcode-input');
+            const code = input.value.trim();
+            
+            if (!code) {
+                showAlert('يرجى إدخال رقم الطالب', 'error');
+                return;
+            }
+            
+            processScannedBarcode(code);
+            
+            // مسح حقل الإدخال
+            input.value = '';
+        }
+        
+        // تشغيل صوت التنبيه (اختياري)
+        function playBeepSound() {
+            // يمكن إضافة صوت تنبيه هنا إذا رغبت
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.type = 'sine';
+                oscillator.frequency.value = 800;
+                gainNode.gain.value = 0.1;
+                
+                oscillator.start();
+                setTimeout(() => {
+                    oscillator.stop();
+                }, 100);
+            } catch (e) {
+                console.log('لا يمكن تشغيل الصوت:', e);
+            }
+        }
+        
+        // إيقاف الماسح عند إغلاق الصفحة
+        window.addEventListener('beforeunload', function() {
+            if (isScannerActive) {
+                stopBarcodeScanner();
+            }
+        });
+    </script>
+</body>
+</html>

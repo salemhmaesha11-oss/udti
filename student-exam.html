@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الاختبارات الإلكترونية - المعهد التقاني لطب الأسنان</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 10px;
+            color: #2c3e50;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+            min-height: calc(100vh - 20px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header with Gold Theme */
+        .header {
+            background: linear-gradient(135deg, #daa520 0%, #b8860b 100%);
+            color: white;
+            padding: 20px 15px;
+            text-align: center;
+            position: relative;
+            border-bottom: 5px solid #8b6914;
+            flex-shrink: 0;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .institute-logo {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .header-text {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            opacity: 0.95;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* Security Monitoring Bar */
+        .security-bar {
+            background: #2c3e50;
+            color: white;
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            border-bottom: 2px solid #daa520;
+            flex-shrink: 0;
+        }
+
+        .security-warning {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+
+        .security-status {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #51cf66;
+        }
+
+        /* Content Sections */
+        .content {
+            padding: 20px;
+            background: #f8f9fa;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 1rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 16px;
+            font-family: 'Tajawal', sans-serif;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #daa520;
+            box-shadow: 0 0 0 3px rgba(218, 165, 32, 0.1);
+            background: #fffdf5;
+        }
+
+        /* Buttons */
+        .btn {
+            background: linear-gradient(135deg, #daa520 0%, #b8860b 100%);
+            color: white;
+            border: none;
+            padding: 16px 20px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Tajawal', sans-serif;
+            width: 100%;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(218, 165, 32, 0.3);
+            flex-shrink: 0;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(218, 165, 32, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #27ae60 0%, #219a52 100%);
+            box-shadow: 0 4px 15px rgba(39, 174, 96, 0.3);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+            box-shadow: 0 4px 15px rgba(108, 117, 125, 0.3);
+        }
+
+        /* Exam Sections */
+        .exam-section {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Question Cards - UPDATED FOR SCROLLING LAYOUT */
+        .questions-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            background: white;
+            -webkit-overflow-scrolling: touch; /* تحسين التمرير على iOS */
+        }
+
+        .question-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .question-card:hover {
+            border-color: #daa520;
+            box-shadow: 0 8px 25px rgba(218, 165, 32, 0.15);
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #f1f3f4;
+        }
+
+        .question-number {
+            background: linear-gradient(135deg, #daa520 0%, #b8860b 100%);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            box-shadow: 0 3px 10px rgba(218, 165, 32, 0.3);
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .options-list {
+            list-style: none;
+        }
+
+        .option-item {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-item:hover {
+            border-color: #3498db;
+            background: #f8f9fa;
+            transform: translateX(-5px);
+        }
+
+        .option-item.selected {
+            border-color: #27ae60;
+            background: linear-gradient(135deg, #d5f4e6 0%, #b8e6b8 100%);
+            color: #27ae60;
+            font-weight: bold;
+            transform: translateX(-5px);
+        }
+
+        .option-number {
+            background: #daa520;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 8px;
+            font-weight: bold;
+        }
+
+        /* Timer */
+        .timer-container {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            flex-shrink: 0;
+        }
+
+        .timer {
+            font-size: 1.3rem;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+        }
+
+        .timer.warning {
+            color: #ff6b6b;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+
+        /* Results Section */
+        .result-section {
+            text-align: center;
+            padding: 30px 20px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .result-icon {
+            font-size: 70px;
+            margin-bottom: 15px;
+        }
+
+        .success {
+            color: #27ae60;
+        }
+
+        .warning {
+            color: #e67e22;
+        }
+
+        .danger {
+            color: #e74c3c;
+        }
+
+        .score {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #daa520;
+            margin: 15px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 40px 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .loading-spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #daa520;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Alerts */
+        .alert {
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: bold;
+            border: 2px solid transparent;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+            border-color: #ffeaa7;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border-color: #f5c6cb;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border-color: #c3e6cb;
+        }
+
+        /* Exam Info */
+        .exam-info {
+            background: linear-gradient(135deg, #e8f4fd 0%, #d1ecf1 100%);
+            border: 2px solid #b3d9ff;
+            border-radius: 15px;
+            padding: 16px;
+            margin-bottom: 15px;
+        }
+
+        .exam-info h3 {
+            color: #2c3e50;
+            margin-bottom: 12px;
+            border-bottom: 2px solid #daa520;
+            padding-bottom: 8px;
+        }
+
+        .exam-info p {
+            margin: 6px 0;
+            color: #34495e;
+            font-size: 1rem;
+        }
+
+        /* Exam List */
+        .exam-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .exam-item {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            padding: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .exam-item:hover {
+            border-color: #daa520;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(218, 165, 32, 0.15);
+        }
+
+        .exam-item h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            border-right: 4px solid #daa520;
+            padding-right: 12px;
+        }
+
+        /* Security Modal */
+        .security-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .security-modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            border: 3px solid #daa520;
+        }
+
+        .modal-icon {
+            font-size: 50px;
+            color: #e74c3c;
+            margin-bottom: 15px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: #e9ecef;
+            border-radius: 10px;
+            height: 10px;
+            margin: 12px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(135deg, #27ae60 0%, #219a52 100%);
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        /* Exam Status Badge */
+        .exam-status {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        
+        .status-completed {
+            background: #27ae60;
+            color: white;
+        }
+        
+        .status-available {
+            background: #3498db;
+            color: white;
+        }
+        
+        .status-not-available {
+            background: #95a5a6;
+            color: white;
+        }
+
+        /* Submit Button Container - IMPROVED FOR MOBILE */
+        .submit-container {
+            background: white;
+            padding: 16px;
+            border-radius: 15px;
+            border: 2px solid #e9ecef;
+            margin-top: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            flex-shrink: 0;
+        }
+
+        /* Responsive Design - IMPROVED FOR MOBILE */
+        @media (max-width: 768px) {
+            body {
+                padding: 5px;
+            }
+            
+            .container {
+                min-height: calc(100vh - 10px);
+                border-radius: 15px;
+            }
+            
+            .header {
+                padding: 15px 10px;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+            
+            .institute-logo {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .header p {
+                font-size: 0.9rem;
+            }
+            
+            .content {
+                padding: 15px;
+            }
+            
+            .security-bar {
+                padding: 8px 12px;
+                font-size: 0.8rem;
+            }
+            
+            .timer-container {
+                padding: 10px 15px;
+            }
+            
+            .timer {
+                font-size: 1.2rem;
+            }
+            
+            .questions-container {
+                margin-bottom: 10px;
+            }
+            
+            .question-card {
+                padding: 15px;
+            }
+            
+            .question-text {
+                font-size: 1rem;
+            }
+            
+            .option-item {
+                padding: 12px 14px;
+                font-size: 0.95rem;
+            }
+            
+            .btn {
+                padding: 14px 16px;
+                font-size: 15px;
+            }
+            
+            .submit-container {
+                padding: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.3rem;
+            }
+            
+            .header p {
+                font-size: 0.85rem;
+            }
+            
+            .content {
+                padding: 12px;
+            }
+            
+            .timer {
+                font-size: 1.1rem;
+            }
+            
+            .question-card {
+                padding: 12px;
+            }
+            
+            .option-item {
+                padding: 10px 12px;
+            }
+            
+            .btn {
+                padding: 12px 14px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Security Monitoring Bar -->
+        <div class="security-bar">
+            <div class="security-warning">
+                <span>⚠️</span>
+                <span>نظام مراقبة نشط - ممنوع مغادرة الصفحة</span>
+            </div>
+            <div class="security-status" id="securityStatus">
+                <span>🔒</span>
+                <span>الحالة: آمن</span>
+            </div>
+        </div>
+
+        <!-- قسم تسجيل الدخول -->
+        <div id="loginSection" class="exam-section active">
+            <div class="header">
+                <div class="header-content">
+                    <img src="https://drive.google.com/thumbnail?id=1WBYFxtmLUfuREUY1H5Uso5ltomjshWlq&sz=w1000" 
+                         alt="شعار المعهد" class="institute-logo">
+                    <div class="header-text">
+                        <h1>الاختبارات الإلكترونية</h1>
+                        <p>المعهد التقاني لطب الأسنان - نظام الاختبارات الآمن</p>
+                    </div>
+                </div>
+            </div>
+            <div class="content">
+                <div class="exam-info">
+                    <h3>⚠️ تعليمات هامة</h3>
+                    <p>• ممنوع مغادرة صفحة الاختبار أثناء الإجابة</p>
+                    <p>• سيتم تحذيرك عند محاولة الخروج من الصفحة</p>
+                    <p>• بعد 3 تحذيرات سيتم إنهاء الاختبار تلقائياً</p>
+                    <p>• تأكد من اتصال الإنترنت قبل البدء</p>
+                    <p>• لا يمكن إعادة تقديم الاختبار مرة أخرى بعد الإنهاء</p>
+                </div>
+                
+                <div class="form-group">
+                    <label for="studentId">الرقم الجامعي</label>
+                    <input type="text" id="studentId" placeholder="أدخل الرقم الجامعي" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">كلمة السر</label>
+                    <input type="password" id="password" placeholder="أدخل كلمة السر" required>
+                </div>
+                <button class="btn" onclick="loginStudent()">🚀 دخول إلى الاختبارات</button>
+            </div>
+        </div>
+
+        <!-- قسم قائمة الاختبارات -->
+        <div id="examsSection" class="exam-section">
+            <div class="header">
+                <div class="header-content">
+                    <img src="https://drive.google.com/thumbnail?id=1WBYFxtmLUfuREUY1H5Uso5ltomjshWlq&sz=w1000" 
+                         alt="شعار المعهد" class="institute-logo">
+                    <div class="header-text">
+                        <h1>الاختبارات المتاحة</h1>
+                        <p id="studentWelcome">مرحباً بك في نظام الاختبارات</p>
+                    </div>
+                </div>
+            </div>
+            <div class="content">
+                <div id="examsList"></div>
+                <button class="btn btn-danger" onclick="logout()" style="margin-top: 20px;">🚪 تسجيل الخروج</button>
+            </div>
+        </div>
+
+        <!-- قسم الاختبار - IMPROVED FOR MOBILE -->
+        <div id="examSection" class="exam-section">
+            <div class="header">
+                <div class="header-content">
+                    <img src="https://drive.google.com/thumbnail?id=1WBYFxtmLUfuREUY1H5Uso5ltomjshWlq&sz=w1000" 
+                         alt="شعار المعهد" class="institute-logo">
+                    <div class="header-text">
+                        <h1 id="examTitle">الاختبار</h1>
+                        <p>نظام المراقبة نشط - الرجاء عدم مغادرة الصفحة</p>
+                    </div>
+                </div>
+            </div>
+            <div class="content">
+                <div class="timer-container">
+                    <div class="timer" id="timer">--:--</div>
+                    <div style="margin-top: 8px; font-size: 0.9rem;">
+                        <span id="warningCount">التحذيرات: 0/3</span>
+                        <span id="progressText" style="margin-right: 15px;">التقدم: 0%</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+                    </div>
+                </div>
+                
+                <!-- Container for all questions -->
+                <div class="questions-container" id="questionsContainer">
+                    <!-- All questions will be displayed here in a scrollable container -->
+                </div>
+                
+                <!-- زر إنهاء الاختبار - تم تحسينه للجوال -->
+                <div class="submit-container">
+                    <h3 style="color: #2c3e50; margin-bottom: 12px;">إنهاء الاختبار</h3>
+                    <p style="color: #666; margin-bottom: 12px; font-size: 0.95rem;">بعد الضغط على زر الإنهاء، لا يمكنك العودة إلى الاختبار</p>
+                    <button class="btn btn-success" onclick="submitExam()" id="submitExamBtn">
+                        <i class="fas fa-paper-plane"></i> ✅ إنهاء الاختبار وإرسال الإجابات
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم النتائج -->
+        <div id="resultSection" class="exam-section">
+            <div class="header">
+                <div class="header-content">
+                    <img src="https://drive.google.com/thumbnail?id=1WBYFxtmLUfuREUY1H5Uso5ltomjshWlq&sz=w1000" 
+                         alt="شعار المعهد" class="institute-logo">
+                    <div class="header-text">
+                        <h1>تم إنهاء الاختبار</h1>
+                        <p>المعهد التقاني لطب الأسنان</p>
+                    </div>
+                </div>
+            </div>
+            <div class="content">
+                <div class="result-section">
+                    <div class="result-icon success">📧</div>
+                    <h2>تم إرسال نتيجتك إلى بريدك الإلكتروني</h2>
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 15px; margin: 20px 0;">
+                        <p style="margin: 10px 0; font-size: 1rem;">✅ تم تقديم الاختبار بنجاح</p>
+                        <p style="margin: 10px 0; font-size: 1rem;">📨 تم إرسال النتيجة إلى بريدك الإلكتروني</p>
+                        <p style="margin: 10px 0; font-size: 1rem;">📊 يمكنك الاطلاع على تفاصيل النتيجة في البريد</p>
+                        <p style="margin: 10px 0; font-size: 1rem;">📞 للاستفسار أو الاعتراض، يرجى مراجعة إدارة المعهد</p>
+                    </div>
+                    <div class="alert alert-warning" style="margin: 15px 0;">
+                        <strong>ملاحظة هامة:</strong> لا يمكن إعادة تقديم هذا الاختبار مرة أخرى
+                    </div>
+                    <button class="btn" onclick="backToExams()" style="margin-top: 15px;">
+                        ↩️ العودة إلى الاختبارات
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم التحميل -->
+        <div id="loadingSection" class="exam-section">
+            <div class="content">
+                <div class="loading">
+                    <div class="loading-spinner"></div>
+                    <p>جاري التحميل...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة تحذير الأمان -->
+    <div id="securityModal" class="security-modal">
+        <div class="modal-content">
+            <div class="modal-icon">⚠️</div>
+            <h2 style="color: #e74c3c; margin-bottom: 12px;">تحذير أمني!</h2>
+            <p style="font-size: 1rem; margin-bottom: 15px; line-height: 1.5;">
+                <strong>ممنوع مغادرة صفحة الاختبار!</strong><br>
+                لقد حاولت الخروج من صفحة الاختبار. هذه محاولة تحذير رقم 
+                <span id="warningNumber" style="color: #e74c3c; font-weight: bold;">1</span>
+            </p>
+            <p style="color: #666; margin-bottom: 20px; font-size: 0.95rem;">
+                بعد 3 تحذيرات سيتم إنهاء الاختبار تلقائياً.
+            </p>
+            <button class="btn" onclick="closeSecurityModal()" style="background: #e74c3c;">
+                فهمت، سأواصل الاختبار
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // المتغيرات العامة
+        let currentStudent = null;
+        let currentExam = null;
+        let currentQuestions = [];
+        let studentAnswers = {};
+        let examTimer = null;
+        let timeRemaining = 0;
+        
+        // نظام المراقبة الأمنية
+        let warningCount = 0;
+        let isExamActive = false;
+        let visibilityChangeHandler = null;
+        let blurHandler = null;
+
+        // عرض القسم المطلوب وإخفاء الآخرين
+        function showSection(sectionId) {
+            document.querySelectorAll('.exam-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+        }
+
+        // تفعيل نظام المراقبة
+        function enableSecurityMonitoring() {
+            if (isExamActive) return;
+            
+            isExamActive = true;
+            warningCount = 0;
+            updateWarningDisplay();
+            
+            // مراقبة تغيير visibility (تبديل التبويبات)
+            visibilityChangeHandler = function() {
+                if (document.hidden && isExamActive) {
+                    handleSecurityViolation();
+                }
+            };
+            
+            document.addEventListener('visibilitychange', visibilityChangeHandler);
+            
+            // مراقبة فقدان النافذة للتركيز
+            blurHandler = function() {
+                if (isExamActive) {
+                    setTimeout(() => {
+                        if (!document.hasFocus()) {
+                            handleSecurityViolation();
+                        }
+                    }, 100);
+                }
+            };
+            
+            window.addEventListener('blur', blurHandler);
+            
+            // منع فتح نافذة جديدة
+            window.addEventListener('beforeunload', function(e) {
+                if (isExamActive) {
+                    e.preventDefault();
+                    e.returnValue = 'هل أنت متأكد أنك تريد مغادرة الاختبار؟ هذا قد يؤدي إلى إنهاء الاختبار.';
+                    return e.returnValue;
+                }
+            });
+            
+            console.log('🔒 نظام المراقبة الأمنية مفعل');
+        }
+
+        // إيقاف نظام المراقبة
+        function disableSecurityMonitoring() {
+            isExamActive = false;
+            
+            if (visibilityChangeHandler) {
+                document.removeEventListener('visibilitychange', visibilityChangeHandler);
+            }
+            
+            if (blurHandler) {
+                window.removeEventListener('blur', blurHandler);
+            }
+            
+            console.log('🔓 نظام المراقبة الأمنية متوقف');
+        }
+
+        // التعامل مع مخالفات الأمان
+        function handleSecurityViolation() {
+            if (!isExamActive) return;
+            
+            warningCount++;
+            updateWarningDisplay();
+            
+            // تحديث حالة الأمان
+            const securityStatus = document.getElementById('securityStatus');
+            if (warningCount >= 2) {
+                securityStatus.innerHTML = '<span>🟡</span><span>الحالة: خطرة</span>';
+            }
+            
+            // عرض نافذة التحذير
+            document.getElementById('warningNumber').textContent = warningCount;
+            document.getElementById('securityModal').classList.add('active');
+            
+            // إنهاء الاختبار بعد 3 تحذيرات
+            if (warningCount >= 3) {
+                setTimeout(() => {
+                    alert('🚫 تم إنهاء الاختبار بسبب مخالفات متكررة في الأمان');
+                    forceExamTermination();
+                }, 2000);
+            }
+        }
+
+        // إغلاق نافذة التحذير
+        function closeSecurityModal() {
+            document.getElementById('securityModal').classList.remove('active');
+        }
+
+        // تحديث عرض عدد التحذيرات
+        function updateWarningDisplay() {
+            const warningElement = document.getElementById('warningCount');
+            if (warningElement) {
+                warningElement.textContent = `التحذيرات: ${warningCount}/3`;
+                
+                if (warningCount > 0) {
+                    warningElement.style.color = '#e74c3c';
+                    warningElement.style.fontWeight = 'bold';
+                }
+            }
+        }
+
+        // إنهاء الاختبار قسراً
+        function forceExamTermination() {
+            if (examTimer) {
+                clearInterval(examTimer);
+            }
+            
+            disableSecurityMonitoring();
+            
+            // إرسال نتيجة فاشلة
+            const resultData = {
+                studentId: currentStudent.id,
+                examId: currentExam.id,
+                score: 0,
+                totalScore: currentExam.totalScore || 100,
+                timeSpent: (currentExam.duration * 60) - timeRemaining,
+                answers: studentAnswers,
+                terminated: true,
+                warningCount: warningCount
+            };
+            
+            google.script.run
+                .submitExamResults(resultData);
+            
+            showSection('loginSection');
+            alert('تم إنهاء الاختبار بسبب مخالفات الأمان المتكررة');
+        }
+
+        // تسجيل دخول الطالب
+        function loginStudent() {
+            const studentId = document.getElementById('studentId').value.trim();
+            const password = document.getElementById('password').value;
+
+            if (!studentId || !password) {
+                alert('الرجاء إدخال الرقم الجامعي وكلمة السر');
+                return;
+            }
+
+            showSection('loadingSection');
+
+            google.script.run
+                .withSuccessHandler(function(response) {
+                    if (response.success) {
+                        currentStudent = {
+                            id: studentId,
+                            name: response.studentName
+                        };
+                        document.getElementById('studentWelcome').textContent = `مرحباً ${response.studentName}`;
+                        loadAvailableExams();
+                    } else {
+                        showSection('loginSection');
+                        alert(response.message);
+                    }
+                })
+                .withFailureHandler(function(error) {
+                    showSection('loginSection');
+                    alert('حدث خطأ أثناء تسجيل الدخول: ' + error.message);
+                })
+                .verifyStudentLogin(studentId, password);
+        }
+
+        // تحميل الاختبارات المتاحة
+        function loadAvailableExams() {
+            showSection('loadingSection');
+
+            google.script.run
+                .withSuccessHandler(function(exams) {
+                    const examsList = document.getElementById('examsList');
+                    
+                    if (!exams || exams.length === 0) {
+                        examsList.innerHTML = `
+                            <div class="alert alert-warning">
+                                <h3>لا توجد اختبارات متاحة حالياً</h3>
+                                <p>يرجاء مراجعة المشرف أو المحاولة لاحقاً</p>
+                            </div>
+                        `;
+                    } else {
+                        let html = '<div class="exam-list">';
+                        exams.forEach(exam => {
+                            // تحديد حالة الاختبار بناءً على ما إذا كان قد تم تقديمه مسبقاً
+                            let status = 'available';
+                            let statusText = 'متاح';
+                            let statusClass = 'status-available';
+                            
+                            if (exam.status === 'completed') {
+                                status = 'completed';
+                                statusText = 'مكتمل';
+                                statusClass = 'status-completed';
+                            } else if (exam.status === 'not_available') {
+                                status = 'not_available';
+                                statusText = 'غير متاح';
+                                statusClass = 'status-not-available';
+                            }
+                            
+                            html += `
+                                <div class="exam-item">
+                                    <h3>${exam.name} <span class="exam-status ${statusClass}">${statusText}</span></h3>
+                                    <p><strong>📚 المادة:</strong> ${exam.subject}</p>
+                                    <p><strong>⏱️ المدة:</strong> ${exam.duration} دقيقة</p>
+                                    <p><strong>🏆 الدرجة النهائية:</strong> ${exam.totalScore}</p>
+                                    <p><strong>❓ عدد الأسئلة:</strong> ${exam.questionsCount}</p>
+                                    <p><strong>👥 الفئة:</strong> ${exam.targetClass}</p>
+                                    ${exam.previousScore ? `<p><strong>📊 آخر نتيجة:</strong> ${exam.previousScore}/${exam.totalScore}</p>` : ''}
+                                    <button class="btn ${status === 'available' ? '' : 'btn-secondary'}" 
+                                            onclick="${status === 'available' ? `startExam('${exam.id}')` : 'showExamResult()'}" 
+                                            style="margin-top: 15px;"
+                                            ${status !== 'available' ? 'disabled' : ''}>
+                                        ${status === 'available' ? '🚀 بدء الاختبار' : 
+                                          status === 'completed' ? '✅ تم التقديم مسبقاً' : '❌ غير متاح'}
+                                    </button>
+                                </div>
+                            `;
+                        });
+                        html += '</div>';
+                        examsList.innerHTML = html;
+                    }
+                    showSection('examsSection');
+                })
+                .withFailureHandler(function(error) {
+                    showSection('examsSection');
+                    alert('حدث خطأ أثناء تحميل الاختبارات: ' + error.message);
+                })
+                .getAvailableExams(currentStudent.id);
+        }
+
+        // بدء الاختبار
+        function startExam(examId) {
+            showSection('loadingSection');
+
+            google.script.run
+                .withSuccessHandler(function(examData) {
+                    if (!examData || !examData.questions) {
+                        throw new Error('لا توجد بيانات للاختبار');
+                    }
+
+                    currentExam = examData;
+                    currentQuestions = examData.questions;
+                    studentAnswers = {};
+                    warningCount = 0;
+                    
+                    // تفعيل نظام المراقبة
+                    enableSecurityMonitoring();
+                    
+                    // تهيئة المؤقت
+                    timeRemaining = currentExam.duration * 60;
+                    startTimer();
+                    
+                    // عرض جميع الأسئلة
+                    displayAllQuestions();
+                    showSection('examSection');
+                })
+                .withFailureHandler(function(error) {
+                    showSection('examsSection');
+                    alert('حدث خطأ أثناء بدء الاختبار: ' + error.message);
+                })
+                .getExamQuestions(examId, currentStudent.id);
+        }
+
+        // تشغيل المؤقت
+        function startTimer() {
+            updateTimerDisplay();
+            
+            examTimer = setInterval(function() {
+                timeRemaining--;
+                updateTimerDisplay();
+                
+                if (timeRemaining <= 0) {
+                    clearInterval(examTimer);
+                    submitExam();
+                }
+            }, 1000);
+        }
+
+        // تحديث عرض المؤقت
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            const timerElement = document.getElementById('timer');
+            timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            // تغيير اللون عندما يقل الوقت
+            if (timeRemaining < 300) { // أقل من 5 دقائق
+                timerElement.className = 'timer warning';
+            } else if (timeRemaining < 600) { // أقل من 10 دقائق
+                timerElement.style.color = '#f39c12';
+            }
+        }
+
+        // عرض جميع الأسئلة في صفحة واحدة - UPDATED FUNCTION
+        function displayAllQuestions() {
+            if (!currentQuestions || currentQuestions.length === 0) {
+                alert('لا توجد أسئلة في هذا الاختبار');
+                return;
+            }
+
+            const container = document.getElementById('questionsContainer');
+            let html = '';
+            
+            // تأكيد ترتيب الأسئلة
+            const sortedQuestions = [...currentQuestions].sort((a, b) => {
+                // ترتيب الأسئلة حسب المعرف أو حسب الترتيب المحدد
+                return (a.order || 0) - (b.order || 0);
+            });
+            
+            sortedQuestions.forEach((question, index) => {
+                // تأكيد ترتيب الخيارات
+                const sortedOptions = [...(question.options || [])];
+                
+                html += `
+                    <div class="question-card" id="question-${index}">
+                        <div class="question-header">
+                            <span class="question-number">السؤال ${index + 1} من ${sortedQuestions.length}</span>
+                            <span style="color: #daa520; font-weight: bold;">${question.points || 1} نقطة</span>
+                        </div>
+                        <div class="question-text">${question.text || 'بدون نص'}</div>
+                        <ul class="options-list">
+                `;
+                
+                if (sortedOptions && sortedOptions.length > 0) {
+                    sortedOptions.forEach((option, optionIndex) => {
+                        const isSelected = studentAnswers[index] === optionIndex;
+                        html += `
+                            <li class="option-item ${isSelected ? 'selected' : ''}" 
+                                onclick="selectAnswer(${index}, ${optionIndex})">
+                                <span class="option-number">${String.fromCharCode(1632 + optionIndex + 1)}</span>
+                                ${option || 'بدون نص'}
+                            </li>
+                        `;
+                    });
+                } else {
+                    html += '<li class="option-item">لا توجد خيارات متاحة</li>';
+                }
+                
+                html += `</ul></div>`;
+            });
+            
+            container.innerHTML = html;
+            document.getElementById('examTitle').textContent = currentExam.name || 'الاختبار';
+            
+            // تحديث شريط التقدم
+            updateProgressBar();
+        }
+
+        // اختيار إجابة - الإصدار المصحح
+        function selectAnswer(questionIndex, answerIndex) {
+          console.log(`🎯 اختيار إجابة: السؤال ${questionIndex}, الخيار ${answerIndex}`);
+  
+          // حفظ الإجابة مع التأكد من أن questionIndex هو رقم
+          const numericQuestionIndex = parseInt(questionIndex);
+          studentAnswers[numericQuestionIndex] = parseInt(answerIndex);
+  
+          // تحديث المظهر للخيار المحدد
+          const questionElement = document.getElementById(`question-${numericQuestionIndex}`);
+          if (questionElement) {
+            const optionItems = questionElement.querySelectorAll('.option-item');
+            optionItems.forEach((item, index) => {
+              if (index === parseInt(answerIndex)) {
+                item.classList.add('selected');
+              } else {
+                item.classList.remove('selected');
+              }
+            });
+          }
+  
+          // تحديث شريط التقدم
+          updateProgressBar();
+  
+          console.log('📝 الإجابات الحالية:', studentAnswers);
+        }
+
+        // تحديث شريط التقدم
+        function updateProgressBar() {
+            if (!currentQuestions || currentQuestions.length === 0) return;
+            
+            const answeredCount = Object.keys(studentAnswers).length;
+            const totalQuestions = currentQuestions.length;
+            const progressPercentage = Math.round((answeredCount / totalQuestions) * 100);
+            
+            document.getElementById('progressBar').style.width = `${progressPercentage}%`;
+            document.getElementById('progressText').textContent = `التقدم: ${progressPercentage}%`;
+        }
+
+        // إنهاء الاختبار - الدالة المحسنة
+        function submitExam() {
+            // تأكيد من المستخدم قبل الإنهاء
+            const unansweredCount = currentQuestions.length - Object.keys(studentAnswers).length;
+            if (unansweredCount > 0) {
+                const confirmSubmit = confirm(`⚠️ لديك ${unansweredCount} سؤال لم تجب عليه.\nهل أنت متأكد أنك تريد إنهاء الاختبار؟`);
+                if (!confirmSubmit) return;
+            }
+            
+            // إيقاف المؤقت
+            if (examTimer) {
+                clearInterval(examTimer);
+            }
+            
+            // إيقاف نظام المراقبة
+            disableSecurityMonitoring();
+            
+            if (!currentQuestions || currentQuestions.length === 0) {
+                alert('لا توجد أسئلة في هذا الاختبار');
+                return;
+            }
+            
+            // حساب النتيجة مع التأكد من عدم الخلط في الإجابات
+            let score = 0;
+            let totalScore = 0;
+            let correctAnswers = 0;
+            let answeredQuestions = 0;
+            
+            currentQuestions.forEach((question, index) => {
+                totalScore += question.points || 1;
+                
+                // حساب الإجابات الصحيحة مع التأكد من تطابق المؤشرات
+                if (studentAnswers[index] !== undefined) {
+                    answeredQuestions++;
+                    if (studentAnswers[index] === question.correctAnswer) {
+                        score += question.points || 1;
+                        correctAnswers++;
+                    }
+                }
+            });
+            
+            // إرسال النتيجة
+            const resultData = {
+                studentId: currentStudent.id,
+                examId: currentExam.id,
+                score: score,
+                totalScore: totalScore,
+                timeSpent: (currentExam.duration * 60) - timeRemaining,
+                answers: studentAnswers,
+                warningCount: warningCount
+            };
+            
+            showSection('loadingSection');
+            
+            google.script.run
+                .withSuccessHandler(function(response) {
+                    if (response.success) {
+                        // إرسال البريد الإلكتروني مع النتيجة
+                        sendResultEmail(score, totalScore, correctAnswers, answeredQuestions, response);
+                    } else {
+                        alert('حدث خطأ أثناء حفظ النتيجة: ' + response.message);
+                        showSection('examsSection');
+                    }
+                })
+                .withFailureHandler(function(error) {
+                    alert('حدث خطأ أثناء حفظ النتيجة: ' + error.message);
+                    showSection('examsSection');
+                })
+                .submitExamResults(resultData);
+        }
+
+        // إرسال البريد الإلكتروني بالنتيجة
+        function sendResultEmail(score, totalScore, correctAnswers, answeredQuestions, response) {
+            google.script.run
+                .withSuccessHandler(function(emailResult) {
+                    if (emailResult.success) {
+                        showResultConfirmation();
+                    } else {
+                        // إذا فشل إرسال البريد، نظهر رسالة تأكيد مع تنبيه
+                        showResultConfirmation();
+                        alert('⚠️ تم تقديم الاختبار بنجاح، لكن لم نتمكن من إرسال النتيجة إلى بريدك الإلكتروني. يرجى مراجعة إدارة المعهد.');
+                    }
+                })
+                .withFailureHandler(function(error) {
+                    // حتى لو فشل إرسال البريد، نظهر رسالة التأكيد
+                    showResultConfirmation();
+                    console.error('Error sending email:', error);
+                })
+                .sendExamResultEmail(currentStudent.id, currentExam.id, score, totalScore);
+        }
+
+        // عرض رسالة تأكيد تقديم الاختبار
+        function showResultConfirmation() {
+            showSection('resultSection');
+        }
+
+        // العودة إلى قائمة الاختبارات
+        function backToExams() {
+            currentExam = null;
+            currentQuestions = [];
+            studentAnswers = {};
+            if (examTimer) {
+                clearInterval(examTimer);
+            }
+            disableSecurityMonitoring();
+            loadAvailableExams();
+        }
+
+        // تسجيل الخروج
+        function logout() {
+            currentStudent = null;
+            currentExam = null;
+            currentQuestions = [];
+            studentAnswers = {};
+            if (examTimer) {
+                clearInterval(examTimer);
+            }
+            disableSecurityMonitoring();
+            document.getElementById('studentId').value = '';
+            document.getElementById('password').value = '';
+            showSection('loginSection');
+        }
+
+        // عرض نتيجة الاختبار السابقة
+        function showExamResult() {
+            alert('لقد قمت بتقديم هذا الاختبار مسبقاً ولا يمكن إعادة تقديمه مرة أخرى.');
+        }
+
+        // تهيئة الصفحة
+        function initializePage() {
+            showSection('loginSection');
+            
+            // إضافة تأثيرات عند التحميل
+            document.querySelectorAll('.btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.98)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+                });
+            });
+        }
+
+        // تشغيل التهيئة عند تحميل الصفحة
+        window.onload = initializePage;
+
+        // السماح بالدخول بالزر Enter
+        document.getElementById('password').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                loginStudent();
+            }
+        });
+
+        // منع right-click menu
+        document.addEventListener('contextmenu', function(e) {
+            if (isExamActive) {
+                e.preventDefault();
+                return false;
+            }
+        });
+
+        // منع اختصار Ctrl+U وغيرها
+        document.addEventListener('keydown', function(e) {
+            if (isExamActive) {
+                // منع F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U
+                if (e.keyCode === 123 || 
+                    (e.ctrlKey && e.shiftKey && e.keyCode === 73) || 
+                    (e.ctrlKey && e.shiftKey && e.keyCode === 74) || 
+                    (e.ctrlKey && e.keyCode === 85)) {
+                    e.preventDefault();
+                    handleSecurityViolation();
+                    return false;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

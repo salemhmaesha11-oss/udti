@@ -1,0 +1,2224 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة تحكم المشرفين - نظام العلامات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #D4AF37;
+      --primary-dark: #B8860B;
+      --primary-light: #F0E68C;
+      --secondary: #FFD700;
+      --accent: #FFC72C;
+      --success: #2ecc71;
+      --danger: #e74c3c;
+      --warning: #f39c12;
+      --dark: #2c3e50;
+      --light: #f8f9fa;
+      --gray: #7f8c8d;
+      --border-radius: 12px;
+      --box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ed 100%);
+      color: var(--dark);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    
+    .dashboard-container {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+    }
+    
+    /* الشريط الجانبي */
+    .sidebar {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      padding: 20px 0;
+      box-shadow: 2px 0 20px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    
+    .logo {
+      text-align: center;
+      padding: 0 20px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      margin-bottom: 20px;
+    }
+    
+    .logo h2 {
+      font-weight: 700;
+      font-size: 1.4rem;
+      margin-top: 10px;
+      color: white;
+    }
+    
+    .logo p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      margin-top: 5px;
+    }
+    
+    .nav-menu {
+      margin-top: 10px;
+    }
+    
+    .nav-item {
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: var(--transition);
+      border-right: 4px solid transparent;
+      margin: 5px 10px;
+      border-radius: 8px;
+    }
+    
+    .nav-item:hover, .nav-item.active {
+      background: rgba(255, 255, 255, 0.15);
+      border-right-color: var(--secondary);
+      transform: translateX(-5px);
+    }
+    
+    .nav-item i {
+      width: 24px;
+      text-align: center;
+      font-size: 1.1rem;
+    }
+    
+    /* المحتوى الرئيسي */
+    .main-content {
+      padding: 20px;
+      overflow-x: hidden;
+    }
+    
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      background: white;
+      padding: 20px 25px;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      border-left: 4px solid var(--primary);
+    }
+    
+    .header h1 {
+      font-size: 1.6rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .user-avatar {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 10px rgba(212, 175, 55, 0.3);
+    }
+    
+    /* بطاقات الإحصائيات */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+      margin-bottom: 30px;
+    }
+    
+    .stat-card {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: 25px;
+      box-shadow: var(--box-shadow);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      border-top: 4px solid var(--primary);
+    }
+    
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    .stat-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    
+    .stat-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .stat-card.students .stat-icon { 
+      background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); 
+      color: var(--primary); 
+    }
+    
+    .stat-card.courses .stat-icon { 
+      background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); 
+      color: var(--success); 
+    }
+    
+    .stat-card.warnings .stat-icon { 
+      background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%); 
+      color: var(--warning); 
+    }
+    
+    .stat-value {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin: 8px 0;
+      color: var(--dark);
+    }
+    
+    .stat-label {
+      color: var(--gray);
+      font-size: 0.95rem;
+    }
+    
+    /* أقسام المحتوى */
+    .content-section {
+      background: white;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      padding: 25px;
+      margin-bottom: 30px;
+      border-left: 4px solid var(--primary);
+    }
+    
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #eee;
+    }
+    
+    .section-title {
+      font-size: 1.4rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .action-buttons {
+      display: flex;
+      gap: 12px;
+    }
+    
+    .btn {
+      padding: 12px 22px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 500;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(212, 175, 55, 0.3);
+    }
+    
+    .btn-success {
+      background: linear-gradient(135deg, var(--success) 0%, #27ae60 100%);
+      color: white;
+    }
+    
+    .btn-success:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(46, 204, 113, 0.3);
+    }
+    
+    .btn-warning {
+      background: linear-gradient(135deg, var(--warning) 0%, #e67e22 100%);
+      color: white;
+    }
+    
+    .btn-warning:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(243, 156, 18, 0.3);
+    }
+    
+    .btn-danger {
+      background: linear-gradient(135deg, var(--danger) 0%, #c0392b 100%);
+      color: white;
+    }
+    
+    .btn-danger:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(231, 76, 60, 0.3);
+    }
+    
+    /* حقل البحث */
+    .search-container {
+      position: relative;
+      margin-bottom: 25px;
+    }
+    
+    .search-input {
+      width: 100%;
+      padding: 14px 20px;
+      padding-right: 50px;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1rem;
+      transition: var(--transition);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+    
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+    }
+    
+    .search-icon {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gray);
+    }
+    
+    /* الجداول */
+    .table-responsive {
+      overflow-x: auto;
+      width: 100%;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+    
+    .data-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.95rem;
+      background: white;
+    }
+    
+    .data-table th {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      padding: 16px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      font-weight: 500;
+      border: none;
+    }
+    
+    .data-table th:first-child {
+      border-top-right-radius: 8px;
+    }
+    
+    .data-table th:last-child {
+      border-top-left-radius: 8px;
+    }
+    
+    .data-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid #f0f0f0;
+      text-align: center;
+    }
+    
+    .data-table tr:last-child td {
+      border-bottom: none;
+    }
+    
+    .data-table tr:nth-child(even) {
+      background: #fafafa;
+    }
+    
+    .data-table tr:hover td {
+      background: #f5f7ff;
+    }
+    
+    .student-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .student-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    
+    .student-name {
+      font-weight: 500;
+    }
+    
+    .student-id {
+      font-size: 0.85rem;
+      color: var(--gray);
+    }
+    
+    .action-btn {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: 'Tajawal', sans-serif;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.85rem;
+      margin: 2px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    
+    .action-btn i {
+      font-size: 0.9rem;
+    }
+    
+    .btn-edit {
+      background: linear-gradient(135deg, var(--primary-light) 0%, var(--accent) 100%);
+      color: white;
+    }
+    
+    .btn-warning {
+      background: linear-gradient(135deg, var(--warning) 0%, #e67e22 100%);
+      color: white;
+    }
+    
+    .btn-status {
+      background: linear-gradient(135deg, #4cc9f0 0%, #4361ee 100%);
+      color: white;
+    }
+    
+    .btn-grades {
+      background: linear-gradient(135deg, #7209b7 0%, #3a0ca3 100%);
+      color: white;
+    }
+    
+    .btn-delete {
+      background: linear-gradient(135deg, var(--danger) 0%, #c0392b 100%);
+      color: white;
+    }
+    
+    /* Modal التعديل والإضافة */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      backdrop-filter: blur(5px);
+      animation: fadeIn 0.3s ease;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    .modal-content {
+      background: white;
+      padding: 35px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 650px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+      animation: slideUp 0.4s ease;
+      border-top: 4px solid var(--primary);
+    }
+    
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #eee;
+    }
+    
+    .modal-header h2 {
+      margin: 0;
+      color: var(--primary);
+      font-size: 1.6rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: var(--gray);
+      transition: var(--transition);
+    }
+    
+    .close-btn:hover {
+      color: var(--danger);
+      transform: rotate(90deg);
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: #495057;
+    }
+    
+    .form-control {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid #e9ecef;
+      border-radius: 8px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1rem;
+      transition: var(--transition);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+    
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+    }
+    
+    textarea.form-control {
+      min-height: 120px;
+      resize: vertical;
+    }
+    
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 15px;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid #eee;
+    }
+    
+    /* علامات التبويب */
+    .tabs {
+      display: flex;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #eee;
+    }
+    
+    .tab-btn {
+      padding: 14px 20px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 500;
+      color: var(--gray);
+      position: relative;
+      transition: var(--transition);
+    }
+    
+    .tab-btn::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: transparent;
+      transition: var(--transition);
+    }
+    
+    .tab-btn.active {
+      color: var(--primary);
+    }
+    
+    .tab-btn.active::after {
+      background: var(--primary);
+    }
+    
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+    
+    .tab-content.active {
+      display: block;
+    }
+    
+    /* التحميل */
+    .loading-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      display: none;
+      backdrop-filter: blur(5px);
+    }
+    
+    .loading-spinner {
+      border: 5px solid rgba(255, 255, 255, 0.3);
+      border-top: 5px solid var(--primary);
+      border-radius: 50%;
+      width: 70px;
+      height: 70px;
+      animation: spin 1s linear infinite;
+    }
+    
+    .loading-text {
+      color: white;
+      margin-top: 20px;
+      font-size: 1.2rem;
+      text-align: center;
+      font-weight: 500;
+    }
+    
+    .loading-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    /* التنبيهات */
+    .alert {
+      padding: 16px 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--box-shadow);
+      border-right: 4px solid;
+    }
+    
+    .alert i {
+      font-size: 1.3rem;
+    }
+    
+    .alert-success {
+      background: #ebfbee;
+      color: #2b8a3e;
+      border-right-color: #2b8a3e;
+    }
+    
+    .alert-danger {
+      background: #ffebee;
+      color: #c92a2a;
+      border-right-color: #c92a2a;
+    }
+    
+    .alert-warning {
+      background: #fff9db;
+      color: #e67700;
+      border-right-color: #e67700;
+    }
+    
+    /* تحسينات للإنذارات */
+    .warning-item {
+      background: #fff9db;
+      border: 1px solid #ffeeba;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    
+    .warning-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #ffeeba;
+    }
+    
+    .warning-type {
+      background: #e67700;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+    
+    .warning-date {
+      color: #666;
+      font-size: 0.9rem;
+    }
+    
+    .warning-number {
+      font-weight: bold;
+      color: #e67700;
+    }
+    
+    .warning-reason, .warning-details {
+      margin-bottom: 8px;
+    }
+    
+    /* حالة الطالب */
+    .status-badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    
+    .status-active {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+    
+    .status-warning {
+      background: #fff3e0;
+      color: #ef6c00;
+    }
+    
+    .status-danger {
+      background: #ffebee;
+      color: #c62828;
+    }
+    
+    /* التكيف مع الشاشات الصغيرة */
+    @media (max-width: 992px) {
+      .dashboard-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .sidebar {
+        height: auto;
+        position: relative;
+      }
+      
+      .nav-menu {
+        display: flex;
+        overflow-x: auto;
+        padding-bottom: 10px;
+      }
+      
+      .nav-item {
+        white-space: nowrap;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+      }
+      
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .modal-content {
+        padding: 25px;
+        width: 95%;
+      }
+      
+      .form-actions {
+        flex-direction: column-reverse;
+        gap: 10px;
+      }
+      
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+      
+      .action-buttons {
+        flex-wrap: wrap;
+      }
+      
+      .action-btn {
+        margin-bottom: 5px;
+      }
+    }
+    
+    /* تخصيص شريط التمرير */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 10px;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 10px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--primary-dark);
+    }
+  </style>
+</head>
+<body>
+  <!-- طبقة التحميل -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-content">
+      <div class="loading-spinner"></div>
+      <div class="loading-text" id="loadingText">جاري معالجة الطلب...</div>
+    </div>
+  </div>
+
+  <div class="dashboard-container">
+    <!-- الشريط الجانبي -->
+    <div class="sidebar">
+      <div class="logo">
+        <h2><i class="fas fa-graduation-cap"></i> نظام العلامات</h2>
+        <p>المعهد التقاني لطب الأسنان</p>
+      </div>
+      
+      <div class="nav-menu">
+        <div class="nav-item active" onclick="showSection('dashboard')">
+          <i class="fas fa-tachometer-alt"></i>
+          <span>لوحة التحكم</span>
+        </div>
+        <div class="nav-item" onclick="showSection('students')">
+          <i class="fas fa-users"></i>
+          <span>إدارة الطلاب</span>
+        </div>
+        <div class="nav-item" onclick="showSection('warnings')">
+          <i class="fas fa-exclamation-triangle"></i>
+          <span>إدارة الإنذارات</span>
+        </div>
+        <div class="nav-item" onclick="showSection('status')">
+          <i class="fas fa-user-graduate"></i>
+          <span>الحالة الدراسية</span>
+        </div>
+        <div class="nav-item" onclick="showSection('backup')">
+          <i class="fas fa-database"></i>
+          <span>النسخ الاحتياطي</span>
+        </div>
+        <div class="nav-item" onclick="logout()">
+          <i class="fas fa-sign-out-alt"></i>
+          <span>تسجيل الخروج</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- المحتوى الرئيسي -->
+    <div class="main-content">
+      <div class="header">
+        <h1><i class="fas fa-tachometer-alt"></i> لوحة تحكم المشرفين</h1>
+        <div class="user-profile">
+          <div class="user-avatar">م</div>
+          <div>
+            <div class="user-name">المشرف المسؤول</div>
+            <div class="user-role">مدير النظام</div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- قسم لوحة التحكم الرئيسية -->
+      <div id="dashboard-section" class="content-section">
+        <!-- إحصائيات سريعة -->
+        <div class="stats-grid">
+          <div class="stat-card students">
+            <div class="stat-content">
+              <div>
+                <div class="stat-value" id="students-count">0</div>
+                <div class="stat-label">إجمالي الطلاب</div>
+              </div>
+              <div class="stat-icon">
+                <i class="fas fa-users"></i>
+              </div>
+            </div>
+          </div>
+          
+          <div class="stat-card courses">
+            <div class="stat-content">
+              <div>
+                <div class="stat-value" id="subjects-count">0</div>
+                <div class="stat-label">عدد المواد</div>
+              </div>
+              <div class="stat-icon">
+                <i class="fas fa-book"></i>
+              </div>
+            </div>
+          </div>
+          
+          <div class="stat-card warnings">
+            <div class="stat-content">
+              <div>
+                <div class="stat-value" id="warnings-count">0</div>
+                <div class="stat-label">الإنذارات المسجلة</div>
+              </div>
+              <div class="stat-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="section-header">
+          <h2 class="section-title"><i class="fas fa-chart-line"></i> نظرة عامة</h2>
+        </div>
+        
+        <div style="text-align: center; padding: 40px 20px; color: #666;">
+          <i class="fas fa-tachometer-alt" style="font-size: 3rem; margin-bottom: 15px; color: #ddd;"></i>
+          <h3 style="color: #999;">مرحباً بك في لوحة تحكم نظام العلامات</h3>
+          <p>اختر أحد الأقسام من القائمة الجانبية لبدء الإدارة</p>
+        </div>
+      </div>
+      
+      <!-- قسم إدارة الطلاب -->
+      <div id="students-section" class="content-section" style="display: none;">
+        <div class="section-header">
+          <h2 class="section-title"><i class="fas fa-users"></i> إدارة الطلاب</h2>
+          <div class="action-buttons">
+            <button class="btn btn-success" onclick="showAddStudentModal()">
+              <i class="fas fa-user-plus"></i> إضافة طالب
+            </button>
+            <button class="btn btn-primary" onclick="refreshStudents()">
+              <i class="fas fa-sync-alt"></i> تحديث البيانات
+            </button>
+          </div>
+        </div>
+        
+        <!-- حقل البحث -->
+        <div class="search-container">
+          <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن طالب بالاسم أو الرقم الجامعي..." onkeyup="searchStudents()">
+          <i class="fas fa-search search-icon"></i>
+        </div>
+        
+        <!-- رسائل التنبيه -->
+        <div id="alertContainer"></div>
+        
+        <!-- جدول الطلاب -->
+        <div class="table-responsive">
+          <table class="data-table" id="studentsTable">
+            <thead>
+              <tr>
+                <th>الرقم الجامعي</th>
+                <th>كلمة السر</th>
+                <th>اسم الطالب</th>
+                <th>السنة والاختصاص</th>
+                <th>البريد الإلكتروني</th>
+                <th>ملاحظات</th>
+                <th>الإجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="studentsTableBody">
+              <!-- سيتم ملؤه بواسطة الجافاسكربت -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+      
+      <!-- قسم إدارة الإنذارات -->
+      <div id="warnings-section" class="content-section" style="display: none;">
+        <div class="section-header">
+          <h2 class="section-title"><i class="fas fa-exclamation-triangle"></i> إدارة الإنذارات</h2>
+          <div class="action-buttons">
+            <button class="btn btn-warning" onclick="showAddWarningModal()">
+              <i class="fas fa-plus-circle"></i> إضافة إنذار جديد
+            </button>
+          </div>
+        </div>
+        
+        <!-- حقل البحث -->
+        <div class="search-container">
+          <input type="text" id="warningSearchInput" class="search-input" placeholder="ابحث عن إنذار بالاسم أو الرقم الجامعي..." onkeyup="searchWarnings()">
+          <i class="fas fa-search search-icon"></i>
+        </div>
+        
+        <!-- جدول الإنذارات -->
+        <div class="table-responsive">
+          <table class="data-table" id="warningsTable">
+            <thead>
+              <tr>
+                <th>الرقم الجامعي</th>
+                <th>اسم الطالب</th>
+                <th>نوع الإنذار</th>
+                <th>السبب</th>
+                <th>التاريخ</th>
+                <th>الإجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="warningsTableBody">
+              <!-- سيتم ملؤه بواسطة الجافاسكربت -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+      
+      <!-- قسم الحالة الدراسية -->
+      <div id="status-section" class="content-section" style="display: none;">
+        <div class="section-header">
+          <h2 class="section-title"><i class="fas fa-user-graduate"></i> الحالة الدراسية للطلاب</h2>
+        </div>
+        
+        <!-- حقل البحث -->
+        <div class="search-container">
+          <input type="text" id="statusSearchInput" class="search-input" placeholder="ابحث عن طالب بالاسم أو الرقم الجامعي..." onkeyup="searchStatus()">
+          <i class="fas fa-search search-icon"></i>
+        </div>
+        
+        <!-- جدول الحالة الدراسية -->
+        <div class="table-responsive">
+          <table class="data-table" id="statusTable">
+            <thead>
+              <tr>
+                <th>الرقم الجامعي</th>
+                <th>اسم الطالب</th>
+                <th>الحالة الدراسية</th>
+                <th>السنة</th>
+                <th>ملاحظات</th>
+                <th>الإجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="statusTableBody">
+              <!-- سيتم ملؤه بواسطة الجافاسكربت -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+      
+      <!-- قسم النسخ الاحتياطي -->
+      <div id="backup-section" class="content-section" style="display: none;">
+        <div class="section-header">
+          <h2 class="section-title"><i class="fas fa-database"></i> النسخ الاحتياطي</h2>
+          <div class="action-buttons">
+            <button class="btn btn-primary" onclick="createBackup()">
+              <i class="fas fa-save"></i> إنشاء نسخة احتياطية الآن
+            </button>
+            <button class="btn btn-success" onclick="scheduleDailyBackup()">
+              <i class="fas fa-calendar-alt"></i> جدولة نسخ يومي
+            </button>
+          </div>
+        </div>
+  
+        <div id="backupAlert"></div>
+  
+        <div class="table-responsive">
+          <table class="data-table" id="backupsTable">
+            <thead>
+              <tr>
+                <th>اسم الملف</th>
+                <th>تاريخ الإنشاء</th>
+                <th>الإجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="backupsList">
+              <!-- سيتم ملؤه بواسطة الجافاسكربت -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Modal لتعديل الطالب -->
+  <div class="modal" id="editModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2><i class="fas fa-user-edit"></i> تعديل بيانات الطالب</h2>
+        <button class="close-btn" onclick="closeModal('editModal')">&times;</button>
+      </div>
+      <form id="editStudentForm" onsubmit="return updateStudentData(event)">
+        <input type="hidden" name="studentId" id="editStudentId">
+        
+        <div class="form-group">
+          <label for="editPassword">كلمة السر:</label>
+          <input type="text" name="password" id="editPassword" class="form-control" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="editName">اسم الطالب:</label>
+          <input type="text" name="name" id="editName" class="form-control" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="editYearMajor">السنة والاختصاص:</label>
+          <input type="text" name="yearMajor" id="editYearMajor" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+          <label for="editEmail">البريد الإلكتروني:</label>
+          <input type="email" name="email" id="editEmail" class="form-control" placeholder="example@domain.com">
+        </div>
+        
+        <div class="form-group">
+          <label for="editNote">ملاحظات:</label>
+          <textarea name="note" id="editNote" rows="3" class="form-control"></textarea>
+        </div>
+        
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('editModal')">
+            <i class="fas fa-times"></i> إلغاء
+          </button>
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-save"></i> حفظ التغييرات
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+  <!-- Modal لإضافة طالب جديد -->
+  <div class="modal" id="addStudentModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2><i class="fas fa-user-plus"></i> إضافة طالب جديد</h2>
+        <button class="close-btn" onclick="closeModal('addStudentModal')">&times;</button>
+      </div>
+      <form id="addStudentForm" onsubmit="return addNewStudent(event)">
+        <div class="form-group">
+          <label for="newStudentId">الرقم الجامعي: <span style="color: var(--danger);">*</span></label>
+          <input type="text" name="newStudentId" id="newStudentId" class="form-control" 
+                 required placeholder="أدخل الرقم الجامعي">
+        </div>
+        
+        <div class="form-group">
+          <label for="newPassword">كلمة السر: <span style="color: var(--danger);">*</span></label>
+          <input type="password" name="newPassword" id="newPassword" class="form-control" 
+                 required placeholder="أدخل كلمة السر">
+        </div>
+        
+        <div class="form-group">
+          <label for="newName">اسم الطالب الكامل: <span style="color: var(--danger);">*</span></label>
+          <input type="text" name="newName" id="newName" class="form-control" 
+                 required placeholder="الاسم الثلاثي للطالب">
+        </div>
+        
+        <div class="form-group">
+          <label for="newYearMajor">السنة والاختصاص: <span style="color: var(--danger);">*</span></label>
+          <select name="newYearMajor" id="newYearMajor" class="form-control" required>
+            <option value="" selected disabled>اختر السنة والاختصاص</option>
+            <option value="السنة الأولى - قسم تعويضات أسنان">السنة الأولى - قسم تعويضات أسنان</option>
+            <option value="السنة الثانية - قسم تعويضات أسنان">السنة الثانية - قسم تعويضات أسنان</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="newEmail">البريد الإلكتروني:</label>
+          <input type="email" name="newEmail" id="newEmail" class="form-control" 
+                 placeholder="example@domain.com">
+        </div>
+        
+        <div class="form-group">
+          <label for="newNote">ملاحظات:</label>
+          <textarea name="newNote" id="newNote" rows="3" class="form-control" 
+                    placeholder="أي ملاحظات إضافية عن الطالب"></textarea>
+        </div>
+        
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('addStudentModal')">
+            <i class="fas fa-times"></i> إلغاء
+          </button>
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-user-plus"></i> إضافة الطالب
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+  <!-- Modal لإضافة إنذار جديد -->
+  <div class="modal" id="addWarningModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2><i class="fas fa-exclamation-triangle"></i> <span id="warningModalTitle">إضافة إنذار جديد</span></h2>
+        <button class="close-btn" onclick="closeModal('addWarningModal')">&times;</button>
+      </div>
+      <form id="addWarningForm" onsubmit="return addWarning(event)">
+        <input type="hidden" name="studentId" id="warningStudentId">
+        
+        <div class="form-group">
+          <label for="warningStudentSearch">ابحث عن الطالب:</label>
+          <input type="text" id="warningStudentSearch" class="form-control" placeholder="ابدأ بكتابة اسم الطالب أو الرقم الجامعي" onkeyup="searchStudentsForWarning()">
+          <div id="studentSearchResults" class="search-results" style="display: none;"></div>
+        </div>
+        
+        <div class="form-group">
+          <label for="warningType">نوع الإنذار: <span style="color: var(--danger);">*</span></label>
+          <select name="warningType" id="warningType" class="form-control" required>
+            <option value="" selected disabled>اختر نوع الإنذار</option>
+            <option value="انذار شفوي">انذار شفوي</option>
+            <option value="انذار كتابي">انذار كتابي</option>
+            <option value="انذار نهائي">انذار نهائي</option>
+            <option value="حرمان من الامتحان">حرمان من الامتحان</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="warningReason">سبب الإنذار: <span style="color: var(--danger);">*</span></label>
+          <select name="warningReason" id="warningReason" class="form-control" required>
+            <option value="" selected disabled>اختر سبب الإنذار</option>
+            <option value="التغيب عن المحاضرات">التغيب عن المحاضرات</option>
+            <option value="عدم تسليم الواجبات">عدم تسليم الواجبات</option>
+            <option value="سلوك غير لائق">سلوك غير لائق</option>
+            <option value="عدم الالتزام بالزي الرسمي">عدم الالتزام بالزي الرسمي</option>
+            <option value="أخرى">أخرى (حدد في التفاصيل)</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="warningDetails">تفاصيل الإنذار: <span style="color: var(--danger);">*</span></label>
+          <textarea name="warningDetails" id="warningDetails" rows="4" class="form-control" required 
+                    placeholder="أدخل تفاصيل الإنذار والأسباب المحددة..."></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label for="warningDate">تاريخ الإنذار:</label>
+          <input type="date" name="warningDate" id="warningDate" class="form-control" 
+                 value="<?= new Date().toISOString().split('T')[0] ?>">
+        </div>
+        
+        <div class="form-group">
+          <label>
+            <input type="checkbox" name="sendEmail" id="sendEmail" checked>
+            إرسال إشعار بالبريد الإلكتروني للطالب
+          </label>
+        </div>
+        
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('addWarningModal')">
+            <i class="fas fa-times"></i> إلغاء
+          </button>
+          <button type="submit" class="btn btn-warning">
+            <i class="fas fa-exclamation-triangle"></i> إضافة الإنذار
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+  <!-- Modal لإدارة الحالة الدراسية -->
+  <div class="modal" id="statusModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2><i class="fas fa-user-graduate"></i> <span id="statusModalTitle">إدارة الحالة الدراسية</span></h2>
+        <button class="close-btn" onclick="closeModal('statusModal')">&times;</button>
+      </div>
+      <form id="statusForm" onsubmit="return updateStatus(event)">
+        <input type="hidden" name="studentId" id="statusStudentId">
+        
+        <div class="form-group">
+          <label for="statusStudentSearch">ابحث عن الطالب:</label>
+          <input type="text" id="statusStudentSearch" class="form-control" placeholder="ابدأ بكتابة اسم الطالب أو الرقم الجامعي" onkeyup="searchStudentsForStatus()">
+          <div id="statusStudentSearchResults" class="search-results" style="display: none;"></div>
+        </div>
+        
+        <!-- إضافة زر التصحيح في قسم الطلاب -->
+        <div class="section-header">
+          <h2 class="section-title"><i class="fas fa-users"></i> إدارة الطلاب</h2>
+          <div class="action-buttons">
+            <button class="btn btn-success" onclick="showAddStudentModal()">
+              <i class="fas fa-user-plus"></i> إضافة طالب
+            </button>
+            <button class="btn btn-primary" onclick="loadStudentsData()">
+              <i class="fas fa-sync-alt"></i> تحديث البيانات
+            </button>
+            <button class="btn btn-warning" onclick="debugDataStructure()">
+              <i class="fas fa-cog"></i> تصحيح البيانات
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="studentStatus">الحالة الدراسية: <span style="color: var(--danger);">*</span></label>
+          <select name="studentStatus" id="studentStatus" class="form-control" required>
+            <option value="" selected disabled>اختر الحالة الدراسية</option>
+            <option value="منتظم">منتظم</option>
+            <option value="محذر أكاديمياً">محذر أكاديمياً</option>
+            <option value="مستبعد مؤقتاً">مستبعد مؤقتاً</option>
+            <option value="مستبعد نهائياً">مستبعد نهائياً</option>
+            <option value="خريج">خريج</option>
+            <option value="منقطع">منقطع</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="studyYear">السنة الدراسية: <span style="color: var(--danger);">*</span></label>
+          <select name="studyYear" id="studyYear" class="form-control" required>
+            <option value="" selected disabled>اختر السنة الدراسية</option>
+            <option value="الأولى">السنة الأولى</option>
+            <option value="الثانية">السنة الثانية</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="statusNotes">ملاحظات:</label>
+          <textarea name="statusNotes" id="statusNotes" rows="3" class="form-control" 
+                    placeholder="أي ملاحظات إضافية حول الحالة الدراسية..."></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label>
+            <input type="checkbox" name="sendStatusEmail" id="sendStatusEmail" checked>
+            إرسال إشعار بالبريد الإلكتروني للطالب
+          </label>
+        </div>
+        
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('statusModal')">
+            <i class="fas fa-times"></i> إلغاء
+          </button>
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-save"></i> حفظ الحالة
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+  <script>
+    // المتغيرات العامة
+    let studentsData = [];
+    let warningsData = [];
+    let statusData = [];
+    
+    // عرض رسالة تنبيه
+    function showAlert(message, type) {
+      const alertContainer = document.getElementById('alertContainer');
+      const alertDiv = document.createElement('div');
+      alertDiv.className = `alert alert-${type}`;
+      
+      const icon = type === 'success' ? 'check-circle' : 
+                  type === 'warning' ? 'exclamation-triangle' : 'exclamation-circle';
+      alertDiv.innerHTML = `
+        <i class="fas fa-${icon}"></i>
+        <span>${message}</span>
+      `;
+      
+      alertContainer.appendChild(alertDiv);
+      
+      setTimeout(() => {
+        alertDiv.style.opacity = '0';
+        setTimeout(() => alertDiv.remove(), 300);
+      }, 5000);
+    }
+    
+    // عرض إشارة التحميل
+    function showLoading(message) {
+      document.getElementById('loadingText').textContent = message || 'جاري معالجة الطلب...';
+      document.getElementById('loadingOverlay').style.display = 'flex';
+      return true;
+    }
+    
+    // إخفاء إشارة التحميل
+    function hideLoading() {
+      document.getElementById('loadingOverlay').style.display = 'none';
+    }
+    
+    // عرض الأقسام المختلفة
+    function showSection(sectionName) {
+      // إخفاء جميع الأقسام
+      document.querySelectorAll('.content-section').forEach(section => {
+        section.style.display = 'none';
+      });
+      
+      // إزالة النشاط من جميع عناصر القائمة
+      document.querySelectorAll('.nav-item').forEach(item => {
+        item.classList.remove('active');
+      });
+      
+      // إظهار القسم المطلوب
+      document.getElementById(sectionName + '-section').style.display = 'block';
+      
+      // إضافة النشاط لعنصر القائمة
+      document.querySelector(`.nav-item[onclick="showSection('${sectionName}')"]`).classList.add('active');
+      
+      // تحميل البيانات إذا لزم الأمر
+      if (sectionName === 'students') {
+        loadStudentsData();
+      } else if (sectionName === 'warnings') {
+        loadWarningsData();
+      } else if (sectionName === 'status') {
+        loadStatusData();
+      } else if (sectionName === 'backup') {
+        listBackups();
+      }
+    }
+    
+    // جلب بيانات الطلاب
+    function loadStudentsData() {
+      showLoading('جاري تحميل بيانات الطلاب...');
+      
+      google.script.run.withSuccessHandler(function(response) {
+        hideLoading();
+        
+        if (response.success) {
+          studentsData = response.data;
+          renderStudentsTable(studentsData);
+          document.getElementById('students-count').textContent = studentsData.length;
+        } else {
+          showAlert(response.message, 'danger');
+        }
+      }).withFailureHandler(function(error) {
+        hideLoading();
+        showAlert('حدث خطأ أثناء جلب بيانات الطلاب: ' + error.message, 'danger');
+      }).getStudentsData();
+    }
+    
+    // عرض بيانات الطلاب في الجدول
+    function renderStudentsTable(students) {
+      const tableBody = document.getElementById('studentsTableBody');
+      tableBody.innerHTML = '';
+      
+      if (students.length === 0) {
+        tableBody.innerHTML = `
+          <tr>
+            <td colspan="7" style="text-align: center; padding: 30px;">
+              <i class="fas fa-users" style="font-size: 3rem; color: #ddd; margin-bottom: 15px;"></i>
+              <p>لا توجد بيانات طلاب</p>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+      
+      students.forEach((student, index) => {
+        const row = document.createElement('tr');
+        
+        row.innerHTML = `
+          <td>${student.id || '--'}</td>
+          <td>${student.password || '--'}</td>
+          <td>
+            <div class="student-info">
+              <div class="student-avatar">
+                ${student.name ? student.name.charAt(0) : '?'}
+              </div>
+              <div>
+                <div class="student-name">${student.name || '--'}</div>
+                <div class="student-id">${student.id || '--'}</div>
+              </div>
+            </div>
+          </td>
+          <td>${student.yearMajor || '--'}</td>
+          <td>${student.email || '--'}</td>
+          <td>${student.note || '--'}</td>
+          <td>
+            <button class="action-btn btn-edit" onclick="showEditModal('${student.id}')">
+              <i class="fas fa-edit"></i> تعديل
+            </button>
+            <button class="action-btn btn-warning" onclick="showAddWarningModal('${student.id}', '${student.name}')">
+              <i class="fas fa-exclamation-triangle"></i> إنذار
+            </button>
+            <button class="action-btn btn-status" onclick="showStatusModal('${student.id}', '${student.name}')">
+              <i class="fas fa-user-graduate"></i> حالة
+            </button>
+            <button class="action-btn btn-delete" onclick="confirmDelete('${student.id}')">
+              <i class="fas fa-trash"></i> حذف
+            </button>
+          </td>
+        `;
+        
+        tableBody.appendChild(row);
+      });
+    }
+    
+    // جلب بيانات الإنذارات
+    function loadWarningsData() {
+      showLoading('جاري تحميل بيانات الإنذارات...');
+      
+      google.script.run.withSuccessHandler(function(response) {
+        hideLoading();
+        
+        if (response.success) {
+          warningsData = response.data;
+          renderWarningsTable(warningsData);
+          document.getElementById('warnings-count').textContent = warningsData.length;
+        } else {
+          showAlert(response.message, 'danger');
+        }
+      }).withFailureHandler(function(error) {
+        hideLoading();
+        showAlert('حدث خطأ أثناء جلب بيانات الإنذارات: ' + error.message, 'danger');
+      }).getAllWarnings();
+    }
+    
+    // عرض بيانات الإنذارات في الجدول
+    function renderWarningsTable(warnings) {
+      const tableBody = document.getElementById('warningsTableBody');
+      tableBody.innerHTML = '';
+      
+      if (warnings.length === 0) {
+        tableBody.innerHTML = `
+          <tr>
+            <td colspan="6" style="text-align: center; padding: 30px;">
+              <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: #ddd; margin-bottom: 15px;"></i>
+              <p>لا توجد إنذارات مسجلة</p>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+      
+      warnings.forEach((warning, index) => {
+        const row = document.createElement('tr');
+        
+        // تنسيق التاريخ
+        let dateDisplay = warning.date;
+        if (warning.date instanceof Date) {
+          dateDisplay = warning.date.toLocaleDateString('ar-EG');
+        } else if (typeof warning.date === 'string' && warning.date.trim() !== '') {
+          dateDisplay = new Date(warning.date).toLocaleDateString('ar-EG') || warning.date;
+        }
+        
+        row.innerHTML = `
+          <td>${warning.studentId || '--'}</td>
+          <td>${warning.studentName || '--'}</td>
+          <td><span class="status-badge status-warning">${warning.type || 'انذار'}</span></td>
+          <td>${warning.reason || '--'}</td>
+          <td>${dateDisplay}</td>
+          <td>
+            <button class="action-btn btn-edit" onclick="editWarning('${warning.id}')">
+              <i class="fas fa-edit"></i> تعديل
+            </button>
+            <button class="action-btn btn-danger" onclick="deleteWarning('${warning.id}')">
+              <i class="fas fa-trash"></i> حذف
+            </button>
+          </td>
+        `;
+        
+        tableBody.appendChild(row);
+      });
+    }
+    
+    // جلب بيانات الحالة الدراسية
+    function loadStatusData() {
+      showLoading('جاري تحميل بيانات الحالة الدراسية...');
+      
+      google.script.run.withSuccessHandler(function(response) {
+        hideLoading();
+        
+        if (response.success) {
+          statusData = response.data;
+          renderStatusTable(statusData);
+        } else {
+          showAlert(response.message, 'danger');
+        }
+      }).withFailureHandler(function(error) {
+        hideLoading();
+        showAlert('حدث خطأ أثناء جلب بيانات الحالة الدراسية: ' + error.message, 'danger');
+      }).getAllStatus();
+    }
+    
+    // عرض بيانات الحالة الدراسية في الجدول
+    function renderStatusTable(statusList) {
+      const tableBody = document.getElementById('statusTableBody');
+      tableBody.innerHTML = '';
+      
+      if (statusList.length === 0) {
+        tableBody.innerHTML = `
+          <tr>
+            <td colspan="6" style="text-align: center; padding: 30px;">
+              <i class="fas fa-user-graduate" style="font-size: 3rem; color: #ddd; margin-bottom: 15px;"></i>
+              <p>لا توجد بيانات حالة دراسية</p>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+      
+      statusList.forEach((status, index) => {
+        const row = document.createElement('tr');
+        
+        // تحديد لون حالة الطالب
+        let statusClass = 'status-active';
+        if (status.status === 'محذر أكاديمياً') statusClass = 'status-warning';
+        if (status.status === 'مستبعد مؤقتاً' || status.status === 'مستبعد نهائياً') statusClass = 'status-danger';
+        
+        row.innerHTML = `
+          <td>${status.studentId || '--'}</td>
+          <td>${status.studentName || '--'}</td>
+          <td><span class="status-badge ${statusClass}">${status.status || '--'}</span></td>
+          <td>${status.year || '--'}</td>
+          <td>${status.notes || '--'}</td>
+          <td>
+            <button class="action-btn btn-edit" onclick="showStatusModal('${status.studentId}', '${status.studentName}')">
+              <i class="fas fa-edit"></i> تعديل
+            </button>
+          </td>
+        `;
+        
+        tableBody.appendChild(row);
+      });
+    }
+    
+    // عرض نموذج التعديل
+    function showEditModal(studentId) {
+      showLoading('جاري جلب بيانات الطالب...');
+      
+      google.script.run.withSuccessHandler(function(studentData) {
+        document.getElementById('editStudentId').value = studentId;
+        document.getElementById('editPassword').value = studentData.password || '';
+        document.getElementById('editName').value = studentData.name || '';
+        document.getElementById('editYearMajor').value = studentData.yearMajor || '';
+        document.getElementById('editEmail').value = studentData.email || '';
+        document.getElementById('editNote').value = studentData.note || '';
+        
+        hideLoading();
+        document.getElementById('editModal').style.display = 'flex';
+      }).withFailureHandler(function(error) {
+        hideLoading();
+        showAlert('حدث خطأ أثناء جلب بيانات الطالب: ' + error.message, 'danger');
+      }).getStudentData(studentId);
+    }
+    
+    // تحديث بيانات الطالب
+    function updateStudentData(event) {
+      event.preventDefault();
+      showLoading('جاري تحديث بيانات الطالب...');
+      
+      const formData = new FormData(event.target);
+      const data = Object.fromEntries(formData.entries());
+      
+      google.script.run.withSuccessHandler(function(response) {
+        hideLoading();
+        if (response.success) {
+          showAlert(response.message, 'success');
+          closeModal('editModal');
+          loadStudentsData();
+        } else {
+          showAlert(response.message, 'danger');
+        }
+      }).withFailureHandler(function(error) {
+        hideLoading();
+        showAlert('حدث خطأ أثناء تحديث بيانات الطالب: ' + error.message, 'danger');
+      }).updateStudentData(data);
+    }
+    
+    // عرض نموذج الإضافة
+    function showAddStudentModal() {
+      document.getElementById('addStudentModal').style.display = 'flex';
+      document.getElementById('addStudentForm').reset();
+    }
+    
+    // إضافة طالب جديد
+    function addNewStudent(event) {
+      event.preventDefault();
+      showLoading('جاري إضافة الطالب...');
+      
+      const formData = new FormData(event.target);
+      const data = Object.fromEntries(formData.entries());
+      
+      google.script.run.withSuccessHandler(function(response) {
+        hideLoading();
+        if (response.success) {
+          showAlert(response.message, 'success');
+          closeModal('addStudentModal');
+          loadStudentsData();
+        } else {
+          showAlert(response.message, 'danger');
+        }
+      }).withFailureHandler(function(error) {
+        hideLoading();
+        showAlert('حدث خطأ أثناء إضافة الطالب: ' + error.message, 'danger');
+      }).addNewStudent(data);
+    }
+    
+    // عرض نموذج إضافة إنذار
+    function showAddWarningModal(studentId = '', studentName = '') {
+      const modal = document.getElementById('addWarningModal');
+      const title = document.getElementById('warningModalTitle');
+      const studentIdField = document.getElementById('warningStudentId');
+      
+      if (studentId && studentName) {
+        title.textContent = `إضافة إنذار للطالب: ${studentName}`;
+        studentIdField.value = studentId;
+        document.getElementById('warningStudentSearch').style.display = 'none';
+        document.querySelector('label[for="warningStudentSearch"]').style.display = 'none';
+      } else {
+        title.textContent = 'إضافة إنذار جديد';
+        studentIdField.value = '';
+        document.getElementById('warningStudentSearch').style.display = 'block';
+        document.querySelector('label[for="warningStudentSearch"]').style.display = 'block';
+      }
+      
+      document.getElementById('addWarningForm').reset();
+      document.getElementById('warningDate').value = new Date().toISOString().split('T')[0];
+      modal.style.display = 'flex';
+    }
+    
+    // إضافة إنذار جديد
+    function addWarning(event) {
+      event.preventDefault();
+      showLoading('جاري إضافة الإنذار...');
+      
+      const formData = new FormData(event.target);
+      const data = Object.fromEntries(formData.entries());
+      
+      google.script.run.withSuccessHandler(function(response) {
+        hideLoading();
+        if (response.success) {
+          showAlert(response.message, 'success');
+          closeModal('addWarningModal');
+          loadWarningsData();
+        } else {
+          showAlert(response.message, 'danger');
+        }
+      }).withFailureHandler(function(error) {
+        hideLoading();
+        showAlert('حدث خطأ أثناء إضافة الإنذار: ' + error.message, 'danger');
+      }).addWarning(data);
+    }
+    
+    // عرض نموذج الحالة الدراسية
+    function showStatusModal(studentId = '', studentName = '') {
+      const modal = document.getElementById('statusModal');
+      const title = document.getElementById('statusModalTitle');
+      const studentIdField = document.getElementById('statusStudentId');
+      
+      if (studentId && studentName) {
+        title.textContent = `الحالة الدراسية للطالب: ${studentName}`;
+        studentIdField.value = studentId;
+        document.getElementById('statusStudentSearch').style.display = 'none';
+        document.querySelector('label[for="statusStudentSearch"]').style.display = 'none';
+        
+        // جلب بيانات الحالة الحالية للطالب
+        showLoading('جاري تحميل بيانات الحالة...');
+        google.script.run.withSuccessHandler(function(statusData) {
+          if (statusData.success) {
+            document.getElementById('studentStatus').value = statusData.status || '';
+            document.getElementById('studyYear').value = statusData.year || '';
+            document.getElementById('statusNotes').value = statusData.notes || '';
+          }
+          hideLoading();
+        }).withFailureHandler(function(error) {
+          hideLoading();
+          console.error('Error loading status:', error);
+        }).getStudentStatus(studentId);
+      } else {
+        title.textContent = 'إدارة الحالة الدراسية';
+        studentIdField.value = '';
+        document.getElementById('statusStudentSearch').style.display = 'block';
+        document.querySelector('label[for="statusStudentSearch"]').style.display = 'block';
+        document.getElementById('statusForm').reset();
+      }
+      
+      modal.style.display = 'flex';
+    }
+    
+    // تحديث الحالة الدراسية
+    function updateStatus(event) {
+      event.preventDefault();
+      showLoading('جاري تحديث الحالة الدراسية...');
+      
+      const formData = new FormData(event.target);
+      const data = Object.fromEntries(formData.entries());
+      
+      google.script.run.withSuccessHandler(function(response) {
+        hideLoading();
+        if (response.success) {
+          showAlert(response.message, 'success');
+          closeModal('statusModal');
+          loadStatusData();
+        } else {
+          showAlert(response.message, 'danger');
+        }
+      }).withFailureHandler(function(error) {
+        hideLoading();
+        showAlert('حدث خطأ أثناء تحديث الحالة الدراسية: ' + error.message, 'danger');
+      }).updateStatus(data);
+    }
+    
+    // تأكيد الحذف
+    function confirmDelete(studentId) {
+      if (confirm('هل أنت متأكد من حذف هذا الطالب؟ لن تتمكن من التراجع عن هذا الإجراء!')) {
+        showLoading('جاري حذف الطالب...');
+        
+        const data = { studentId: studentId };
+        
+        google.script.run.withSuccessHandler(function(response) {
+          hideLoading();
+          if (response.success) {
+            showAlert('تم حذف الطالب بنجاح', 'success');
+            loadStudentsData();
+          } else {
+            showAlert(response.message, 'danger');
+          }
+        }).withFailureHandler(function(error) {
+          hideLoading();
+          showAlert('حدث خطأ أثناء حذف الطالب: ' + error.message, 'danger');
+        }).deleteStudent(data);
+      }
+    }
+    
+    // البحث عن الطلاب
+    function searchStudents() {
+      const input = document.getElementById('searchInput');
+      const filter = input.value.toUpperCase();
+      const table = document.getElementById('studentsTable');
+      const tr = table.getElementsByTagName('tr');
+      
+      for (let i = 1; i < tr.length; i++) {
+        const tds = tr[i].getElementsByTagName('td');
+        let found = false;
+        
+        if (tds.length > 0) {
+          const id = tds[0].textContent || tds[0].innerText;
+          const nameElement = tds[2].querySelector('.student-name');
+          const name = nameElement ? nameElement.textContent : tds[2].textContent;
+          
+          if (id.toUpperCase().includes(filter) || name.toUpperCase().includes(filter)) {
+            found = true;
+          }
+        }
+
+        tr[i].style.display = found ? '' : 'none';
+      }
+    }
+    
+    // البحث في الإنذارات
+    function searchWarnings() {
+      const input = document.getElementById('warningSearchInput');
+      const filter = input.value.toUpperCase();
+      const table = document.getElementById('warningsTable');
+      const tr = table.getElementsByTagName('tr');
+      
+      for (let i = 1; i < tr.length; i++) {
+        const tds = tr[i].getElementsByTagName('td');
+        let found = false;
+        
+        if (tds.length > 0) {
+          const studentId = tds[0].textContent || tds[0].innerText;
+          const studentName = tds[1].textContent || tds[1].innerText;
+          const warningType = tds[2].textContent || tds[2].innerText;
+          const warningReason = tds[3].textContent || tds[3].innerText;
+          
+          if (studentId.toUpperCase().includes(filter) || 
+              studentName.toUpperCase().includes(filter) ||
+              warningType.toUpperCase().includes(filter) ||
+              warningReason.toUpperCase().includes(filter)) {
+            found = true;
+          }
+        }
+
+        tr[i].style.display = found ? '' : 'none';
+      }
+    }
+    
+    // البحث في الحالة الدراسية
+    function searchStatus() {
+      const input = document.getElementById('statusSearchInput');
+      const filter = input.value.toUpperCase();
+      const table = document.getElementById('statusTable');
+      const tr = table.getElementsByTagName('tr');
+      
+      for (let i = 1; i < tr.length; i++) {
+        const tds = tr[i].getElementsByTagName('td');
+        let found = false;
+        
+        if (tds.length > 0) {
+          const studentId = tds[0].textContent || tds[0].innerText;
+          const studentName = tds[1].textContent || tds[1].innerText;
+          const studentStatus = tds[2].textContent || tds[2].innerText;
+          const studyYear = tds[3].textContent || tds[3].innerText;
+          
+          if (studentId.toUpperCase().includes(filter) || 
+              studentName.toUpperCase().includes(filter) ||
+              studentStatus.toUpperCase().includes(filter) ||
+              studyYear.toUpperCase().includes(filter)) {
+            found = true;
+          }
+        }
+
+        tr[i].style.display = found ? '' : 'none';
+      }
+    }
+    
+    // البحث عن الطلاب للإضافة إنذار
+    function searchStudentsForWarning() {
+      const input = document.getElementById('warningStudentSearch');
+      const filter = input.value.toUpperCase();
+      const resultsContainer = document.getElementById('studentSearchResults');
+      
+      if (filter.length < 2) {
+        resultsContainer.style.display = 'none';
+        return;
+      }
+      
+      let results = [];
+      
+      studentsData.forEach(student => {
+        if (student.id.toUpperCase().includes(filter) || student.name.toUpperCase().includes(filter)) {
+          results.push({ id: student.id, name: student.name });
+        }
+      });
+      
+      if (results.length > 0) {
+        let html = '';
+        results.forEach(student => {
+          html += `<div class="search-result-item" onclick="selectStudentForWarning('${student.id}', '${student.name}')">
+                     <strong>${student.name}</strong> (${student.id})
+                   </div>`;
+        });
+        resultsContainer.innerHTML = html;
+        resultsContainer.style.display = 'block';
+      } else {
+        resultsContainer.innerHTML = '<div class="search-result-item">لا توجد نتائج</div>';
+        resultsContainer.style.display = 'block';
+      }
+    }
+    
+    // البحث عن الطلاب لتعديل الحالة الدراسية
+    function searchStudentsForStatus() {
+      const input = document.getElementById('statusStudentSearch');
+      const filter = input.value.toUpperCase();
+      const resultsContainer = document.getElementById('statusStudentSearchResults');
+      
+      if (filter.length < 2) {
+        resultsContainer.style.display = 'none';
+        return;
+      }
+      
+      let results = [];
+      
+      studentsData.forEach(student => {
+        if (student.id.toUpperCase().includes(filter) || student.name.toUpperCase().includes(filter)) {
+          results.push({ id: student.id, name: student.name });
+        }
+      });
+      
+      if (results.length > 0) {
+        let html = '';
+        results.forEach(student => {
+          html += `<div class="search-result-item" onclick="selectStudentForStatus('${student.id}', '${student.name}')">
+                     <strong>${student.name}</strong> (${student.id})
+                   </div>`;
+        });
+        resultsContainer.innerHTML = html;
+        resultsContainer.style.display = 'block';
+      } else {
+        resultsContainer.innerHTML = '<div class="search-result-item">لا توجد نتائج</div>';
+        resultsContainer.style.display = 'block';
+      }
+    }
+    
+    // اختيار طالب للإضافة إنذار
+    function selectStudentForWarning(studentId, studentName) {
+      document.getElementById('warningStudentId').value = studentId;
+      document.getElementById('warningStudentSearch').value = `${studentName} (${studentId})`;
+      document.getElementById('studentSearchResults').style.display = 'none';
+      document.getElementById('warningModalTitle').textContent = `إضافة إنذار للطالب: ${studentName}`;
+    }
+    
+    // اختيار طالب لتعديل الحالة الدراسية
+    function selectStudentForStatus(studentId, studentName) {
+      document.getElementById('statusStudentId').value = studentId;
+      document.getElementById('statusStudentSearch').value = `${studentName} (${studentId})`;
+      document.getElementById('statusStudentSearchResults').style.display = 'none';
+      document.getElementById('statusModalTitle').textContent = `الحالة الدراسية للطالب: ${studentName}`;
+      
+      // جلب بيانات الحالة الحالية للطالب
+      showLoading('جاري تحميل بيانات الحالة...');
+      google.script.run.withSuccessHandler(function(statusData) {
+        if (statusData.success) {
+          document.getElementById('studentStatus').value = statusData.status || '';
+          document.getElementById('studyYear').value = statusData.year || '';
+          document.getElementById('statusNotes').value = statusData.notes || '';
+        }
+        hideLoading();
+      }).withFailureHandler(function(error) {
+        hideLoading();
+        console.error('Error loading status:', error);
+      }).getStudentStatus(studentId);
+    }
+    
+    // دالة لإنشاء نسخة احتياطية
+    function createBackup() {
+      showLoading('جاري إنشاء النسخة الاحتياطية...');
+      
+      google.script.run.withSuccessHandler(function(result) {
+        hideLoading();
+        if (result.success) {
+          showAlert('تم إنشاء النسخة الاحتياطية بنجاح: ' + result.message, 'success');
+          listBackups();
+        } else {
+          showAlert(result.message, 'danger');
+        }
+      }).withFailureHandler(function(error) {
+        hideLoading();
+        showAlert('حدث خطأ أثناء إنشاء النسخة الاحتياطية: ' + error.message, 'danger');
+      }).createBackup();
+    }
+
+    // دالة لجدولة النسخ اليومي
+    function scheduleDailyBackup() {
+      showLoading('جاري جدولة النسخ الاحتياطي اليومي...');
+      
+      google.script.run.withSuccessHandler(function(result) {
+        hideLoading();
+        showAlert(result.message, 'success');
+      }).withFailureHandler(function(error) {
+        hideLoading();
+        showAlert('حدث خطأ أثناء الجدولة: ' + error.message, 'danger');
+      }).scheduleDailyBackup();
+    }
+
+    // دالة لعرض قائمة النسخ الاحتياطية
+    function listBackups() {
+      showLoading('جاري جلب قائمة النسخ الاحتياطية...');
+
+      google.script.run.withSuccessHandler(function(backups) {
+        hideLoading();
+        const backupsList = document.getElementById('backupsList');
+        backupsList.innerHTML = '';
+
+        if (!backups || backups.length === 0) {
+          backupsList.innerHTML = `
+            <tr>
+              <td colspan="3" style="text-align: center; padding: 30px;">
+                <i class="fas fa-database" style="font-size: 3rem; color: #ddd; margin-bottom: 15px;"></i>
+                <p>لا توجد نسخ احتياطية متاحة حالياً</p>
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        backups.forEach(backup => {
+          const date = new Date(backup.date).toLocaleString('ar-EG', {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+          });
+
+          const row = document.createElement('tr');
+          row.innerHTML = `
+            <td>${backup.name}</td>
+            <td>${date}</td>
+            <td>
+              <a href="${backup.url}" 
+                 target="_blank" 
+                 class="action-btn btn-edit"
+                 download="${backup.name}.xlsx">
+                <i class="fas fa-download"></i> تحميل
+              </a>
+              <button onclick="deleteBackup('${backup.id}')" 
+                      class="action-btn btn-danger">
+                <i class="fas fa-trash"></i> حذف
+              </button>
+            </td>
+          `;
+          backupsList.appendChild(row);
+        });
+      }).withFailureHandler(function(error) {
+        hideLoading();
+        showAlert('حدث خطأ أثناء جلب النسخ الاحتياطية: ' + error.message, 'danger');
+      }).listBackups();
+    }
+    
+    // دالة حذف النسخة الاحتياطية
+    function deleteBackup(backupId) {
+      if (confirm('هل أنت متأكد من حذف هذه النسخة الاحتياطية؟ لا يمكن استرجاعها لاحقاً.')) {
+        showLoading('جاري حذف النسخة الاحتياطية...');
+        
+        google.script.run.withSuccessHandler(function(result) {
+          hideLoading();
+          showAlert(result.message, 'success');
+          listBackups(); // إعادة تحميل القائمة بعد الحذف
+        }).withFailureHandler(function(error) {
+          hideLoading();
+          showAlert('حدث خطأ أثناء حذف النسخة: ' + error.message, 'danger');
+        }).deleteBackup(backupId);
+      }
+    }
+    
+    // إغلاق المودال
+    function closeModal(modalId) {
+      document.getElementById(modalId).style.display = 'none';
+    }
+    
+    // إغلاق المودال عند النقر خارج المحتوى
+    window.onclick = function(event) {
+      if (event.target.className === 'modal') {
+        event.target.style.display = 'none';
+      }
+    }
+    
+    // في جزء JavaScript في HTML، استبدال دوال جلب البيانات
+
+    // استخدام الدوال المصححة
+    function loadStudentsData() {
+      showLoading('جاري تحميل بيانات الطلاب...');
+  
+      google.script.run.withSuccessHandler(function(response) {
+        if (response.success) {
+          studentsData = response.data;
+          renderStudentsTable(studentsData);
+          document.getElementById('students-count').textContent = studentsData.length;
+          showAlert(`تم تحميل ${studentsData.length} طالب بنجاح`, 'success');
+        } else {
+          showAlert(response.message, 'danger');
+        }
+        hideLoading();
+      }).withFailureHandler(function(error) {
+        hideLoading();
+        showAlert('حدث خطأ أثناء جلب بيانات الطلاب: ' + error.message, 'danger');
+      }).getStudentsDataCorrected();
+    }
+
+    // استخدام الدالة المصححة لجلب بيانات الطالب الفردي
+    function showEditModal(studentId) {
+      showLoading('جاري جلب بيانات الطالب...');
+  
+      google.script.run.withSuccessHandler(function(studentData) {
+        document.getElementById('editStudentId').value = studentId;
+        document.getElementById('editPassword').value = studentData.password || '';
+        document.getElementById('editName').value = studentData.name || '';
+        document.getElementById('editYearMajor').value = studentData.department || ''; // استخدام القسم
+        document.getElementById('editEmail').value = studentData.email || '';
+        document.getElementById('editNote').value = studentData.note || '';
+    
+        hideLoading();
+        document.getElementById('editModal').style.display = 'flex';
+      }).withFailureHandler(function(error) {
+        hideLoading();
+        showAlert('حدث خطأ أثناء جلب بيانات الطالب: ' + error.message, 'danger');
+      }).getStudentDataCorrected(studentId);
+    }
+
+    // استخدام الدالة المصححة لإضافة الإنذارات
+    function addWarning(event) {
+      event.preventDefault();
+      showLoading('جاري إضافة الإنذار...');
+  
+      const formData = new FormData(event.target);
+      const data = Object.fromEntries(formData.entries());
+  
+      google.script.run.withSuccessHandler(function(response) {
+        hideLoading();
+        if (response.success) {
+          showAlert(response.message, 'success');
+          closeModal('addWarningModal');
+          loadWarningsData();
+        } else {
+          showAlert(response.message, 'danger');
+        }
+      }).withFailureHandler(function(error) {
+        hideLoading();
+        showAlert('حدث خطأ أثناء إضافة الإنذار: ' + error.message, 'danger');
+      }).addWarningCorrected(data);
+    }
+    // تسجيل الخروج
+    function logout() {
+      if (confirm('هل أنت متأكد من تسجيل الخروج؟')) {
+        showLoading('جاري تسجيل الخروج...');
+        
+        google.script.run.withSuccessHandler(function() {
+          window.location.href = '<?= getUrl() ?>';
+        }).withFailureHandler(function(error) {
+          hideLoading();
+          showAlert('حدث خطأ أثناء تسجيل الخروج: ' + error.message, 'danger');
+        }).logoutUser();
+      }
+    }
+    
+    // تحديث بيانات الطلاب
+    function refreshStudents() {
+      loadStudentsData();
+    }
+    
+    // تهيئة الصفحة عند التحميل
+    document.addEventListener('DOMContentLoaded', function() {
+      // تحميل بيانات الطلاب عند فتح الصفحة
+      loadStudentsData();
+      
+      // جلب عدد المواد
+      google.script.run.withSuccessHandler(function(subjects) {
+        document.getElementById('subjects-count').textContent = subjects.length;
+      }).getSubjectsList();
+    });
+  </script>
+</body>
+</html>

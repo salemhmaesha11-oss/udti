@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدخال العلامات - بوابة الطالب</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: #f4f6f9;
+            color: #333;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* الهيدر */
+        .header {
+            background: linear-gradient(135deg, #1a237e 0%, #0d47a1 100%);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        .header h1 i {
+            margin-left: 12px;
+        }
+        .header .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(255,255,255,0.15);
+            padding: 8px 18px;
+            border-radius: 30px;
+        }
+        .header .user-info i {
+            font-size: 1.2rem;
+        }
+        .btn-back {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        .btn-back:hover {
+            background: rgba(255,255,255,0.35);
+        }
+
+        /* بطاقات الفلترة */
+        .filters-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            align-items: end;
+        }
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .filter-group label {
+            font-weight: 600;
+            color: #555;
+            font-size: 0.9rem;
+        }
+        .filter-group select,
+        .filter-group input {
+            padding: 10px 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            background: #fafafa;
+            transition: 0.3s;
+            font-family: inherit;
+            width: 100%;
+        }
+        .filter-group select:focus,
+        .filter-group input:focus {
+            border-color: #1a237e;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(26,35,126,0.1);
+        }
+        .btn-load {
+            background: #1a237e;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+        }
+        .btn-load:hover {
+            background: #0d47a1;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(26,35,126,0.3);
+        }
+
+        /* لوحة العلامات */
+        .grades-panel {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            overflow-x: auto;
+        }
+        .grades-panel h2 {
+            margin-bottom: 20px;
+            color: #1a237e;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .grades-panel h2 i {
+            color: #daa520;
+        }
+        .table-wrapper {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            min-width: 600px;
+        }
+        thead {
+            background: #1a237e;
+            color: white;
+        }
+        thead th {
+            padding: 12px 8px;
+            text-align: center;
+            white-space: nowrap;
+            font-weight: 600;
+            border: 1px solid #2a3a9e;
+        }
+        thead th:first-child {
+            border-radius: 0 10px 0 0;
+        }
+        thead th:last-child {
+            border-radius: 10px 0 0 0;
+        }
+        tbody td {
+            padding: 6px 4px;
+            text-align: center;
+            border: 1px solid #e9ecef;
+            vertical-align: middle;
+        }
+        tbody tr:nth-child(even) {
+            background: #f8f9fc;
+        }
+        tbody tr:hover {
+            background: #e8edff;
+        }
+        tbody td:first-child {
+            font-weight: 600;
+            background: #f0f2f5;
+        }
+        .student-name-cell {
+            font-weight: 600;
+            color: #1a237e;
+        }
+        .grade-input {
+            width: 65px;
+            padding: 6px 4px;
+            text-align: center;
+            border: 2px solid #dde1e6;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            background: white;
+            transition: 0.2s;
+        }
+        .grade-input:focus {
+            border-color: #1a237e;
+            box-shadow: 0 0 0 3px rgba(26,35,126,0.15);
+            outline: none;
+        }
+        .grade-input:hover {
+            border-color: #8e99b3;
+        }
+        .grade-input.disabled {
+            background: #f0f0f0;
+            color: #999;
+            cursor: not-allowed;
+        }
+        .subject-header {
+            background: #283593;
+            color: white;
+            padding: 8px;
+            font-weight: 600;
+        }
+        .subject-header .sub-code {
+            font-size: 0.75rem;
+            opacity: 0.7;
+            display: block;
+        }
+
+        /* أزرار الإجراءات */
+        .actions-bar {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .btn-save {
+            background: #2e7d32;
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-save:hover {
+            background: #1b5e20;
+            transform: scale(1.02);
+            box-shadow: 0 4px 15px rgba(46,125,50,0.4);
+        }
+        .btn-reset {
+            background: #c62828;
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-reset:hover {
+            background: #b71c1c;
+            transform: scale(1.02);
+        }
+        .btn-export {
+            background: #f57c00;
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-export:hover {
+            background: #e65100;
+            transform: scale(1.02);
+        }
+
+        /* تنبيهات */
+        .alert {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+            font-weight: 500;
+        }
+        .alert-success {
+            background: #e8f5e9;
+            color: #1b5e20;
+            border-right: 4px solid #2e7d32;
+            display: block;
+        }
+        .alert-error {
+            background: #ffebee;
+            color: #b71c1c;
+            border-right: 4px solid #c62828;
+            display: block;
+        }
+        .alert-info {
+            background: #e3f2fd;
+            color: #0d47a1;
+            border-right: 4px solid #1565c0;
+            display: block;
+        }
+        .alert-loading {
+            background: #fff3e0;
+            color: #e65100;
+            border-right: 4px solid #f57c00;
+            display: block;
+        }
+
+        /* وضع التحميل */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+        .loading-overlay .spinner {
+            background: white;
+            padding: 30px 50px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .loading-overlay .spinner i {
+            font-size: 3rem;
+            color: #1a237e;
+            animation: spin 1s linear infinite;
+        }
+        .loading-overlay .spinner p {
+            margin-top: 15px;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* استجابة */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 15px;
+                text-align: center;
+            }
+            .header .user-info {
+                justify-content: center;
+            }
+            .filters-card {
+                grid-template-columns: 1fr;
+            }
+            .actions-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .btn-save, .btn-reset, .btn-export {
+                justify-content: center;
+            }
+            .grade-input {
+                width: 50px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- تحميل -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner">
+            <i class="fas fa-spinner"></i>
+            <p id="loadingMessage">جاري التحميل...</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- الهيدر -->
+        <div class="header">
+            <div>
+                <h1><i class="fas fa-edit"></i> إدخال العلامات</h1>
+                <span style="font-size: 0.9rem; opacity: 0.8;">تحديث علامات الطلاب بشكل شامل</span>
+            </div>
+            <div class="user-info">
+                <i class="fas fa-user-circle"></i>
+                <span id="currentUser">المشرف</span>
+                <a href="#" class="btn-back" onclick="goBack()"><i class="fas fa-arrow-right"></i> عودة</a>
+            </div>
+        </div>
+
+        <!-- فلترة -->
+        <div class="filters-card">
+            <div class="filter-group">
+                <label><i class="fas fa-calendar-alt"></i> الفصل الدراسي</label>
+                <select id="semesterSelect">
+                    <option value="year1_sem1">السنة الأولى - الفصل الأول</option>
+                    <option value="year1_sem2">السنة الأولى - الفصل الثاني</option>
+                    <option value="year2_sem1">السنة الثانية - الفصل الأول</option>
+                    <option value="year2_sem2">السنة الثانية - الفصل الثاني</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label><i class="fas fa-users"></i> الفئة الدراسية</label>
+                <select id="classSelect">
+                    <option value="all">جميع الفئات</option>
+                    <option value="أ">أ</option>
+                    <option value="ب">ب</option>
+                    <option value="ج">ج</option>
+                    <option value="د">د</option>
+                    <option value="ه">ه</option>
+                    <option value="و">و</option>
+                    <option value="ز">ز</option>
+                    <option value="ح">ح</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label><i class="fas fa-book"></i> نوع العلامة</label>
+                <select id="gradeTypeSelect">
+                    <option value="coursework">أعمال السنة</option>
+                    <option value="practical">العملي</option>
+                    <option value="theoretical">النظري</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <button class="btn-load" id="loadBtn"><i class="fas fa-sync-alt"></i> تحميل البيانات</button>
+            </div>
+        </div>
+
+        <!-- تنبيه -->
+        <div id="alertMessage" class="alert"></div>
+
+        <!-- لوحة العلامات -->
+        <div class="grades-panel" id="gradesPanel">
+            <h2><i class="fas fa-table"></i> <span id="panelTitle">جدول العلامات</span></h2>
+            <div id="tableContainer" class="table-wrapper">
+                <p style="text-align:center; padding: 40px; color: #999;">
+                    <i class="fas fa-info-circle" style="font-size:2rem; display:block; margin-bottom:15px;"></i>
+                    اختر الفصل والفئة ونوع العلامة ثم اضغط "تحميل البيانات"
+                </p>
+            </div>
+        </div>
+
+        <!-- أزرار الإجراءات -->
+        <div class="actions-bar" id="actionsBar" style="display:none;">
+            <button class="btn-save" id="saveBtn"><i class="fas fa-save"></i> حفظ التغييرات</button>
+            <button class="btn-reset" id="resetBtn"><i class="fas fa-undo-alt"></i> إعادة تعيين</button>
+            <button class="btn-export" id="exportBtn"><i class="fas fa-file-excel"></i> تصدير إكسل</button>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // متغيرات عامة
+        // ============================================================
+        let currentData = {
+            semester: 'year1_sem1',
+            class: 'all',
+            gradeType: 'coursework',
+            subjects: [],
+            students: [],
+            grades: {} // key: studentId, value: array of grades
+        };
+        let originalGrades = {}; // للنسخ الاحتياطي
+
+        // ============================================================
+        // دوال مساعدة
+        // ============================================================
+        function showLoading(msg = 'جاري التحميل...') {
+            document.getElementById('loadingMessage').textContent = msg;
+            document.getElementById('loadingOverlay').style.display = 'flex';
+        }
+        function hideLoading() {
+            document.getElementById('loadingOverlay').style.display = 'none';
+        }
+        function showAlert(message, type = 'info') {
+            const el = document.getElementById('alertMessage');
+            el.textContent = message;
+            el.className = 'alert alert-' + type;
+            el.style.display = 'block';
+            // إخفاء تلقائي بعد 7 ثوانٍ
+            clearTimeout(el._timeout);
+            el._timeout = setTimeout(() => { el.style.display = 'none'; }, 7000);
+        }
+        function goBack() {
+            window.history.back();
+        }
+
+        // ============================================================
+        // جلب البيانات من السيرفر
+        // ============================================================
+        function loadData() {
+            const semester = document.getElementById('semesterSelect').value;
+            const classGroup = document.getElementById('classSelect').value;
+            const gradeType = document.getElementById('gradeTypeSelect').value;
+
+            currentData.semester = semester;
+            currentData.class = classGroup;
+            currentData.gradeType = gradeType;
+
+            showLoading('جاري تحميل البيانات...');
+
+            google.script.run
+                .withSuccessHandler(function(result) {
+                    hideLoading();
+                    if (result.success) {
+                        currentData.subjects = result.subjects || [];
+                        currentData.students = result.students || [];
+                        currentData.grades = result.grades || {};
+
+                        // نسخ احتياطي للقيم الأصلية
+                        originalGrades = JSON.parse(JSON.stringify(currentData.grades));
+
+                        renderTable();
+                        document.getElementById('actionsBar').style.display = 'flex';
+                        showAlert('تم تحميل البيانات بنجاح', 'success');
+                    } else {
+                        showAlert('خطأ: ' + (result.message || 'فشل التحميل'), 'error');
+                    }
+                })
+                .withFailureHandler(function(error) {
+                    hideLoading();
+                    showAlert('حدث خطأ في السيرفر: ' + error.message, 'error');
+                })
+                .getGradeEntryData(semester, classGroup, gradeType);
+        }
+
+        // ============================================================
+        // عرض الجدول
+        // ============================================================
+        function renderTable() {
+            const container = document.getElementById('tableContainer');
+            const panelTitle = document.getElementById('panelTitle');
+
+            const semesterNames = {
+                'year1_sem1': 'السنة الأولى - الفصل الأول',
+                'year1_sem2': 'السنة الأولى - الفصل الثاني',
+                'year2_sem1': 'السنة الثانية - الفصل الأول',
+                'year2_sem2': 'السنة الثانية - الفصل الثاني'
+            };
+            const gradeTypeNames = {
+                'coursework': 'أعمال السنة',
+                'practical': 'العملي',
+                'theoretical': 'النظري'
+            };
+            panelTitle.textContent = `${semesterNames[currentData.semester]} - ${gradeTypeNames[currentData.gradeType]} - ${currentData.class === 'all' ? 'جميع الفئات' : 'فئة ' + currentData.class}`;
+
+            if (!currentData.subjects || currentData.subjects.length === 0) {
+                container.innerHTML = `<p style="text-align:center; padding:40px; color:#999;"><i class="fas fa-exclamation-triangle"></i> لا توجد مواد لهذا الفصل</p>`;
+                return;
+            }
+            if (!currentData.students || currentData.students.length === 0) {
+                container.innerHTML = `<p style="text-align:center; padding:40px; color:#999;"><i class="fas fa-users-slash"></i> لا يوجد طلاب لهذه الفئة</p>`;
+                return;
+            }
+
+            let html = `<table>
+                <thead>
+                    <tr>
+                        <th style="min-width:100px;">الرقم الجامعي</th>
+                        <th style="min-width:180px;">اسم الطالب</th>`;
+
+            currentData.subjects.forEach(sub => {
+                html += `<th>${sub.name}<span class="sub-code">${sub.code || ''}</span></th>`;
+            });
+
+            html += `</tr></thead><tbody>`;
+
+            currentData.students.forEach(student => {
+                const grades = currentData.grades[student.id] || [];
+                html += `<tr>
+                    <td><strong>${student.id}</strong></td>
+                    <td class="student-name-cell">${student.name}</td>`;
+
+                for (let i = 0; i < currentData.subjects.length; i++) {
+                    const val = (grades[i] !== undefined && grades[i] !== null) ? grades[i] : '';
+                    html += `<td><input type="number" class="grade-input" data-student="${student.id}" data-index="${i}" value="${val}" min="0" max="100" step="0.5"></td>`;
+                }
+
+                html += `</tr>`;
+            });
+
+            html += `</tbody></table>`;
+            container.innerHTML = html;
+
+            // إضافة مستمعات للتغييرات لتحديث currentData تلقائياً
+            document.querySelectorAll('.grade-input').forEach(input => {
+                input.addEventListener('change', function() {
+                    const studentId = this.dataset.student;
+                    const index = parseInt(this.dataset.index);
+                    const value = parseFloat(this.value);
+                    if (isNaN(value) || value < 0) {
+                        // تجاهل القيم غير الصالحة
+                        this.value = '';
+                        return;
+                    }
+                    // تحديث البيانات
+                    if (!currentData.grades[studentId]) {
+                        currentData.grades[studentId] = [];
+                    }
+                    currentData.grades[studentId][index] = value;
+                });
+            });
+        }
+
+        // ============================================================
+        // حفظ التغييرات
+        // ============================================================
+        function saveGrades() {
+            // جمع كل القيم من الجدول للتأكد من التحديث
+            document.querySelectorAll('.grade-input').forEach(input => {
+                const studentId = input.dataset.student;
+                const index = parseInt(input.dataset.index);
+                const value = parseFloat(input.value);
+                if (!isNaN(value) && value >= 0) {
+                    if (!currentData.grades[studentId]) {
+                        currentData.grades[studentId] = [];
+                    }
+                    currentData.grades[studentId][index] = value;
+                } else {
+                    // إذا كان فارغاً أو غير صحيح، نضع null
+                    if (currentData.grades[studentId]) {
+                        currentData.grades[studentId][index] = null;
+                    }
+                }
+            });
+
+            // بناء البيانات للإرسال
+            const payload = {
+                semester: currentData.semester,
+                class: currentData.class,
+                gradeType: currentData.gradeType,
+                grades: currentData.grades,
+                subjects: currentData.subjects
+            };
+
+            showLoading('جاري حفظ العلامات...');
+
+            google.script.run
+                .withSuccessHandler(function(result) {
+                    hideLoading();
+                    if (result.success) {
+                        // تحديث النسخة الاحتياطية
+                        originalGrades = JSON.parse(JSON.stringify(currentData.grades));
+                        showAlert('تم حفظ العلامات بنجاح', 'success');
+                    } else {
+                        showAlert('خطأ في الحفظ: ' + result.message, 'error');
+                    }
+                })
+                .withFailureHandler(function(error) {
+                    hideLoading();
+                    showAlert('حدث خطأ أثناء الحفظ: ' + error.message, 'error');
+                })
+                .saveGradeEntryData(payload);
+        }
+
+        // ============================================================
+        // إعادة تعيين
+        // ============================================================
+        function resetGrades() {
+            if (!confirm('هل أنت متأكد من إعادة تعيين جميع التغييرات إلى القيم الأصلية؟')) return;
+
+            // استعادة النسخة الاحتياطية
+            currentData.grades = JSON.parse(JSON.stringify(originalGrades));
+            renderTable();
+            showAlert('تم إعادة تعيين التغييرات', 'info');
+        }
+
+        // ============================================================
+        // تصدير إكسل
+        // ============================================================
+        function exportExcel() {
+            showLoading('جاري إنشاء ملف الإكسل...');
+            google.script.run
+                .withSuccessHandler(function(result) {
+                    hideLoading();
+                    if (result.success && result.url) {
+                        window.open(result.url, '_blank');
+                        showAlert('تم إنشاء ملف الإكسل بنجاح', 'success');
+                    } else {
+                        showAlert('فشل إنشاء الملف: ' + (result.message || 'خطأ غير معروف'), 'error');
+                    }
+                })
+                .withFailureHandler(function(error) {
+                    hideLoading();
+                    showAlert('حدث خطأ أثناء التصدير: ' + error.message, 'error');
+                })
+                .exportGradeEntryExcel(currentData.semester, currentData.class, currentData.gradeType);
+        }
+
+        // ============================================================
+        // تهيئة الأحداث
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            // زر التحميل
+            document.getElementById('loadBtn').addEventListener('click', loadData);
+
+            // زر الحفظ
+            document.getElementById('saveBtn').addEventListener('click', saveGrades);
+
+            // زر إعادة تعيين
+            document.getElementById('resetBtn').addEventListener('click', resetGrades);
+
+            // زر التصدير
+            document.getElementById('exportBtn').addEventListener('click', exportExcel);
+
+            // جلب اسم المستخدم الحالي
+            google.script.run
+                .withSuccessHandler(function(user) {
+                    document.getElementById('currentUser').textContent = user || 'مشرف';
+                })
+                .getCurrentUser();
+
+            // تحميل تلقائي عند فتح الصفحة
+            loadData();
+        });
+
+        // للتوافق مع doGet في ملف السيرفر
+        function loadGrades() {
+            loadData();
+        }
+    </script>
+
+</body>
+</html>
